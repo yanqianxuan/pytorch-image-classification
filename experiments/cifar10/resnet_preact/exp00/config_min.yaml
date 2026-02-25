@@ -1,0 +1,5 @@
+dataset:
+  dataset_dir: ~/.torch/datasets/CIFAR10
+train:
+  output_dir: experiments/cifar10/resnet_preact/exp00
+  checkpoint_period: 100

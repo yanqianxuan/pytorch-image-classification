@@ -1,0 +1,1640 @@
+[2026-02-18 13:58:57] __main__ INFO: device: cuda
+cudnn:
+  benchmark: True
+  deterministic: False
+dataset:
+  name: CIFAR10
+  dataset_dir: ~/.torch/datasets/CIFAR10
+  image_size: 32
+  n_channels: 3
+  n_classes: 10
+model:
+  type: cifar
+  name: resnet
+  init_mode: kaiming_fan_out
+  vgg:
+    n_channels: [64, 128, 256, 512, 512]
+    n_layers: [2, 2, 3, 3, 3]
+    use_bn: True
+  resnet:
+    depth: 110
+    n_blocks: [2, 2, 2, 2]
+    block_type: basic
+    initial_channels: 16
+  resnet_preact:
+    depth: 110
+    n_blocks: [2, 2, 2, 2]
+    block_type: basic
+    initial_channels: 16
+    remove_first_relu: False
+    add_last_bn: False
+    preact_stage: [True, True, True]
+  wrn:
+    depth: 28
+    initial_channels: 16
+    widening_factor: 10
+    drop_rate: 0.0
+  densenet:
+    depth: 100
+    n_blocks: [6, 12, 24, 16]
+    block_type: bottleneck
+    growth_rate: 12
+    drop_rate: 0.0
+    compression_rate: 0.5
+  pyramidnet:
+    depth: 272
+    n_blocks: [3, 24, 36, 3]
+    initial_channels: 16
+    block_type: bottleneck
+    alpha: 200
+  resnext:
+    depth: 29
+    n_blocks: [3, 4, 6, 3]
+    initial_channels: 64
+    cardinality: 8
+    base_channels: 4
+  shake_shake:
+    depth: 26
+    initial_channels: 96
+    shake_forward: True
+    shake_backward: True
+    shake_image: True
+  se_resnet_preact:
+    depth: 110
+    initial_channels: 16
+    se_reduction: 16
+    block_type: basic
+    remove_first_relu: False
+    add_last_bn: False
+    preact_stage: [True, True, True]
+train:
+  checkpoint: ''
+  resume: False
+  use_apex: False
+  precision: O0
+  batch_size: 128
+  subdivision: 1
+  optimizer: sgd
+  base_lr: 0.1
+  momentum: 0.9
+  nesterov: True
+  weight_decay: 0.0001
+  no_weight_decay_on_bn: False
+  gradient_clip: 0.0
+  start_epoch: 0
+  seed: 0
+  val_first: True
+  val_period: 1
+  val_ratio: 0.0
+  use_test_as_val: True
+  output_dir: experiments/cifar10/resnet/exp00
+  log_period: 100
+  checkpoint_period: 100
+  use_tensorboard: True
+  dataloader:
+    num_workers: 2
+    drop_last: True
+    pin_memory: False
+    non_blocking: False
+  distributed: False
+  dist:
+    backend: nccl
+    init_method: env://
+    world_size: -1
+    node_rank: -1
+    local_rank: 0
+    use_sync_bn: False
+tensorboard:
+  train_images: False
+  val_images: False
+  model_params: False
+optim:
+  adam:
+    betas: (0.9, 0.999)
+  lars:
+    eps: 1e-09
+    threshold: 0.01
+  adabound:
+    betas: (0.9, 0.999)
+    final_lr: 0.1
+    gamma: 0.001
+scheduler:
+  epochs: 160
+  warmup:
+    type: none
+    epochs: 0
+    start_factor: 0.001
+    exponent: 4
+  type: multistep
+  milestones: [80, 120]
+  lr_decay: 0.1
+  lr_min_factor: 0.001
+  T0: 10
+  T_mul: 1.0
+validation:
+  batch_size: 256
+  dataloader:
+    num_workers: 2
+    drop_last: False
+    pin_memory: False
+    non_blocking: False
+augmentation:
+  use_random_crop: True
+  use_random_horizontal_flip: True
+  use_cutout: False
+  use_random_erasing: False
+  use_dual_cutout: False
+  use_mixup: False
+  use_ricap: False
+  use_cutmix: False
+  use_label_smoothing: False
+  random_crop:
+    padding: 4
+    fill: 0
+    padding_mode: constant
+  random_horizontal_flip:
+    prob: 0.5
+  cutout:
+    prob: 1.0
+    mask_size: 16
+    cut_inside: False
+    mask_color: 0
+    dual_cutout_alpha: 0.1
+  random_erasing:
+    prob: 0.5
+    area_ratio_range: [0.02, 0.4]
+    min_aspect_ratio: 0.3
+    max_attempt: 20
+  mixup:
+    alpha: 1.0
+  ricap:
+    beta: 0.3
+  cutmix:
+    alpha: 1.0
+  label_smoothing:
+    epsilon: 0.1
+tta:
+  use_resize: False
+  use_center_crop: False
+  resize: 256
+test:
+  checkpoint: ''
+  output_dir: ''
+  batch_size: 256
+  dataloader:
+    num_workers: 2
+    pin_memory: False
+[2026-02-18 13:58:57] __main__ INFO: env_info:
+  pytorch_version: 2.10.0+cu128
+  cuda_version: 12.8
+  cudnn_version: 91002
+  num_gpus: 1
+  gpu_name: NVIDIA GeForce RTX 2080 Ti
+  gpu_capability: 7.5
+[2026-02-18 13:59:00] __main__ INFO: MACs   : 257.39M
+[2026-02-18 13:59:00] __main__ INFO: #params: 1.73M
+[2026-02-18 13:59:00] __main__ INFO: Val 0
+[2026-02-18 13:59:03] __main__ INFO: Epoch 0 loss 11268156253.7984 acc@1 0.1000 acc@5 0.5000
+[2026-02-18 13:59:03] __main__ INFO: Elapsed 3.26
+[2026-02-18 13:59:03] __main__ INFO: Train 1 0
+[2026-02-18 13:59:17] __main__ INFO: Epoch 1 Step 100/390 lr 0.100000 loss 2.3039 (4.1000) acc@1 0.1016 (0.0988) acc@5 0.5859 (0.4996)
+[2026-02-18 13:59:30] __main__ INFO: Epoch 1 Step 200/390 lr 0.100000 loss 2.3355 (3.2026) acc@1 0.1016 (0.1015) acc@5 0.4453 (0.5045)
+[2026-02-18 13:59:43] __main__ INFO: Epoch 1 Step 300/390 lr 0.100000 loss 2.3098 (2.9020) acc@1 0.1016 (0.1026) acc@5 0.4766 (0.5070)
+[2026-02-18 13:59:55] __main__ INFO: Epoch 1 Step 390/390 lr 0.100000 loss 2.2905 (2.7632) acc@1 0.1172 (0.1043) acc@5 0.5859 (0.5120)
+[2026-02-18 13:59:55] __main__ INFO: Elapsed 52.01
+[2026-02-18 13:59:55] __main__ INFO: Val 1
+[2026-02-18 13:59:58] __main__ INFO: Epoch 1 loss 2.3021 acc@1 0.1007 acc@5 0.5338
+[2026-02-18 13:59:58] __main__ INFO: Elapsed 2.63
+[2026-02-18 13:59:58] __main__ INFO: Train 2 390
+[2026-02-18 14:00:10] __main__ INFO: Epoch 2 Step 100/390 lr 0.100000 loss 2.3133 (2.3002) acc@1 0.0625 (0.1107) acc@5 0.4297 (0.5223)
+[2026-02-18 14:00:24] __main__ INFO: Epoch 2 Step 200/390 lr 0.100000 loss 2.2973 (2.2980) acc@1 0.0703 (0.1129) acc@5 0.5938 (0.5313)
+[2026-02-18 14:00:37] __main__ INFO: Epoch 2 Step 300/390 lr 0.100000 loss 2.3026 (2.2963) acc@1 0.1172 (0.1150) acc@5 0.5859 (0.5380)
+[2026-02-18 14:00:48] __main__ INFO: Epoch 2 Step 390/390 lr 0.100000 loss 2.2511 (2.2928) acc@1 0.1406 (0.1193) acc@5 0.6016 (0.5437)
+[2026-02-18 14:00:48] __main__ INFO: Elapsed 50.81
+[2026-02-18 14:00:48] __main__ INFO: Val 2
+[2026-02-18 14:00:51] __main__ INFO: Epoch 2 loss 2.2640 acc@1 0.1420 acc@5 0.5930
+[2026-02-18 14:00:51] __main__ INFO: Elapsed 2.63
+[2026-02-18 14:00:51] __main__ INFO: Train 3 780
+[2026-02-18 14:01:04] __main__ INFO: Epoch 3 Step 100/390 lr 0.100000 loss 2.1188 (2.1976) acc@1 0.2188 (0.1713) acc@5 0.7422 (0.6528)
+[2026-02-18 14:01:17] __main__ INFO: Epoch 3 Step 200/390 lr 0.100000 loss 2.0125 (2.1312) acc@1 0.2500 (0.1893) acc@5 0.7656 (0.7014)
+[2026-02-18 14:01:30] __main__ INFO: Epoch 3 Step 300/390 lr 0.100000 loss 1.8975 (2.0623) acc@1 0.2422 (0.2154) acc@5 0.8594 (0.7396)
+[2026-02-18 14:01:42] __main__ INFO: Epoch 3 Step 390/390 lr 0.100000 loss 1.7921 (2.0103) acc@1 0.3203 (0.2349) acc@5 0.8594 (0.7642)
+[2026-02-18 14:01:42] __main__ INFO: Elapsed 51.01
+[2026-02-18 14:01:42] __main__ INFO: Val 3
+[2026-02-18 14:01:45] __main__ INFO: Epoch 3 loss 1.7783 acc@1 0.3252 acc@5 0.8579
+[2026-02-18 14:01:45] __main__ INFO: Elapsed 2.63
+[2026-02-18 14:01:45] __main__ INFO: Train 4 1170
+[2026-02-18 14:01:58] __main__ INFO: Epoch 4 Step 100/390 lr 0.100000 loss 1.7032 (1.7691) acc@1 0.3594 (0.3248) acc@5 0.8672 (0.8620)
+[2026-02-18 14:02:11] __main__ INFO: Epoch 4 Step 200/390 lr 0.100000 loss 1.6300 (1.7494) acc@1 0.4141 (0.3363) acc@5 0.8750 (0.8662)
+[2026-02-18 14:02:24] __main__ INFO: Epoch 4 Step 300/390 lr 0.100000 loss 1.6605 (1.7282) acc@1 0.3594 (0.3473) acc@5 0.9141 (0.8712)
+[2026-02-18 14:02:36] __main__ INFO: Epoch 4 Step 390/390 lr 0.100000 loss 1.6016 (1.7040) acc@1 0.3906 (0.3582) acc@5 0.8672 (0.8767)
+[2026-02-18 14:02:36] __main__ INFO: Elapsed 51.09
+[2026-02-18 14:02:36] __main__ INFO: Val 4
+[2026-02-18 14:02:39] __main__ INFO: Epoch 4 loss 1.7639 acc@1 0.3566 acc@5 0.8545
+[2026-02-18 14:02:39] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:02:39] __main__ INFO: Train 5 1560
+[2026-02-18 14:02:52] __main__ INFO: Epoch 5 Step 100/390 lr 0.100000 loss 1.6639 (1.5790) acc@1 0.3984 (0.4227) acc@5 0.8906 (0.9009)
+[2026-02-18 14:03:05] __main__ INFO: Epoch 5 Step 200/390 lr 0.100000 loss 1.4929 (1.5547) acc@1 0.4375 (0.4255) acc@5 0.9375 (0.9058)
+[2026-02-18 14:03:18] __main__ INFO: Epoch 5 Step 300/390 lr 0.100000 loss 1.5811 (1.5444) acc@1 0.4141 (0.4293) acc@5 0.8984 (0.9076)
+[2026-02-18 14:03:30] __main__ INFO: Epoch 5 Step 390/390 lr 0.100000 loss 1.3650 (1.5323) acc@1 0.4609 (0.4349) acc@5 0.9531 (0.9094)
+[2026-02-18 14:03:30] __main__ INFO: Elapsed 51.09
+[2026-02-18 14:03:30] __main__ INFO: Val 5
+[2026-02-18 14:03:32] __main__ INFO: Epoch 5 loss 1.4418 acc@1 0.4798 acc@5 0.9267
+[2026-02-18 14:03:32] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:03:32] __main__ INFO: Train 6 1950
+[2026-02-18 14:03:45] __main__ INFO: Epoch 6 Step 100/390 lr 0.100000 loss 1.3842 (1.4534) acc@1 0.4688 (0.4675) acc@5 0.9062 (0.9200)
+[2026-02-18 14:03:58] __main__ INFO: Epoch 6 Step 200/390 lr 0.100000 loss 1.3704 (1.4351) acc@1 0.4609 (0.4732) acc@5 0.9453 (0.9227)
+[2026-02-18 14:04:12] __main__ INFO: Epoch 6 Step 300/390 lr 0.100000 loss 1.2681 (1.4213) acc@1 0.5234 (0.4799) acc@5 0.9531 (0.9252)
+[2026-02-18 14:04:23] __main__ INFO: Epoch 6 Step 390/390 lr 0.100000 loss 1.4207 (1.4115) acc@1 0.4844 (0.4847) acc@5 0.9609 (0.9262)
+[2026-02-18 14:04:23] __main__ INFO: Elapsed 51.21
+[2026-02-18 14:04:23] __main__ INFO: Val 6
+[2026-02-18 14:04:26] __main__ INFO: Epoch 6 loss 1.3809 acc@1 0.5079 acc@5 0.9340
+[2026-02-18 14:04:26] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:04:26] __main__ INFO: Train 7 2340
+[2026-02-18 14:04:39] __main__ INFO: Epoch 7 Step 100/390 lr 0.100000 loss 1.4838 (1.3416) acc@1 0.4844 (0.5105) acc@5 0.9297 (0.9318)
+[2026-02-18 14:04:52] __main__ INFO: Epoch 7 Step 200/390 lr 0.100000 loss 1.2573 (1.3317) acc@1 0.5000 (0.5146) acc@5 0.9688 (0.9345)
+[2026-02-18 14:05:05] __main__ INFO: Epoch 7 Step 300/390 lr 0.100000 loss 1.3951 (1.3254) acc@1 0.4844 (0.5202) acc@5 0.9453 (0.9363)
+[2026-02-18 14:05:17] __main__ INFO: Epoch 7 Step 390/390 lr 0.100000 loss 1.1019 (1.3145) acc@1 0.6172 (0.5241) acc@5 0.9531 (0.9370)
+[2026-02-18 14:05:17] __main__ INFO: Elapsed 51.03
+[2026-02-18 14:05:17] __main__ INFO: Val 7
+[2026-02-18 14:05:20] __main__ INFO: Epoch 7 loss 1.2445 acc@1 0.5507 acc@5 0.9453
+[2026-02-18 14:05:20] __main__ INFO: Elapsed 2.71
+[2026-02-18 14:05:20] __main__ INFO: Train 8 2730
+[2026-02-18 14:05:33] __main__ INFO: Epoch 8 Step 100/390 lr 0.100000 loss 1.2085 (1.2298) acc@1 0.5859 (0.5552) acc@5 0.9219 (0.9469)
+[2026-02-18 14:05:46] __main__ INFO: Epoch 8 Step 200/390 lr 0.100000 loss 1.2932 (1.2310) acc@1 0.4922 (0.5562) acc@5 0.9375 (0.9468)
+[2026-02-18 14:05:59] __main__ INFO: Epoch 8 Step 300/390 lr 0.100000 loss 1.2081 (1.2228) acc@1 0.5781 (0.5600) acc@5 0.9297 (0.9476)
+[2026-02-18 14:06:11] __main__ INFO: Epoch 8 Step 390/390 lr 0.100000 loss 1.0520 (1.2163) acc@1 0.6016 (0.5634) acc@5 0.9688 (0.9479)
+[2026-02-18 14:06:11] __main__ INFO: Elapsed 51.09
+[2026-02-18 14:06:11] __main__ INFO: Val 8
+[2026-02-18 14:06:14] __main__ INFO: Epoch 8 loss 1.2563 acc@1 0.5585 acc@5 0.9495
+[2026-02-18 14:06:14] __main__ INFO: Elapsed 2.62
+[2026-02-18 14:06:14] __main__ INFO: Train 9 3120
+[2026-02-18 14:06:27] __main__ INFO: Epoch 9 Step 100/390 lr 0.100000 loss 1.2699 (1.1628) acc@1 0.5625 (0.5883) acc@5 0.9609 (0.9505)
+[2026-02-18 14:06:40] __main__ INFO: Epoch 9 Step 200/390 lr 0.100000 loss 1.0587 (1.1536) acc@1 0.6016 (0.5896) acc@5 0.9688 (0.9532)
+[2026-02-18 14:06:53] __main__ INFO: Epoch 9 Step 300/390 lr 0.100000 loss 1.0738 (1.1415) acc@1 0.6016 (0.5935) acc@5 0.9688 (0.9546)
+[2026-02-18 14:07:05] __main__ INFO: Epoch 9 Step 390/390 lr 0.100000 loss 1.2721 (1.1345) acc@1 0.5078 (0.5972) acc@5 0.9375 (0.9551)
+[2026-02-18 14:07:05] __main__ INFO: Elapsed 51.06
+[2026-02-18 14:07:05] __main__ INFO: Val 9
+[2026-02-18 14:07:07] __main__ INFO: Epoch 9 loss 1.1876 acc@1 0.6055 acc@5 0.9574
+[2026-02-18 14:07:07] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:07:07] __main__ INFO: Train 10 3510
+[2026-02-18 14:07:20] __main__ INFO: Epoch 10 Step 100/390 lr 0.100000 loss 1.0492 (1.0773) acc@1 0.6484 (0.6146) acc@5 0.9453 (0.9603)
+[2026-02-18 14:07:33] __main__ INFO: Epoch 10 Step 200/390 lr 0.100000 loss 0.9819 (1.0666) acc@1 0.6875 (0.6202) acc@5 0.9609 (0.9612)
+[2026-02-18 14:07:46] __main__ INFO: Epoch 10 Step 300/390 lr 0.100000 loss 1.1429 (1.0545) acc@1 0.5547 (0.6268) acc@5 0.9531 (0.9619)
+[2026-02-18 14:07:58] __main__ INFO: Epoch 10 Step 390/390 lr 0.100000 loss 1.0256 (1.0486) acc@1 0.6719 (0.6304) acc@5 0.9531 (0.9618)
+[2026-02-18 14:07:58] __main__ INFO: Elapsed 51.02
+[2026-02-18 14:07:58] __main__ INFO: Val 10
+[2026-02-18 14:08:01] __main__ INFO: Epoch 10 loss 1.0721 acc@1 0.6322 acc@5 0.9634
+[2026-02-18 14:08:01] __main__ INFO: Elapsed 2.62
+[2026-02-18 14:08:01] __main__ INFO: Train 11 3900
+[2026-02-18 14:08:14] __main__ INFO: Epoch 11 Step 100/390 lr 0.100000 loss 0.8293 (0.9839) acc@1 0.7344 (0.6534) acc@5 0.9375 (0.9645)
+[2026-02-18 14:08:27] __main__ INFO: Epoch 11 Step 200/390 lr 0.100000 loss 0.9039 (0.9803) acc@1 0.6719 (0.6540) acc@5 0.9766 (0.9658)
+[2026-02-18 14:08:40] __main__ INFO: Epoch 11 Step 300/390 lr 0.100000 loss 1.1335 (0.9654) acc@1 0.6250 (0.6595) acc@5 0.9453 (0.9677)
+[2026-02-18 14:08:52] __main__ INFO: Epoch 11 Step 390/390 lr 0.100000 loss 0.9222 (0.9578) acc@1 0.6484 (0.6631) acc@5 0.9844 (0.9684)
+[2026-02-18 14:08:52] __main__ INFO: Elapsed 50.86
+[2026-02-18 14:08:52] __main__ INFO: Val 11
+[2026-02-18 14:08:54] __main__ INFO: Epoch 11 loss 1.0757 acc@1 0.6455 acc@5 0.9633
+[2026-02-18 14:08:54] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:08:54] __main__ INFO: Train 12 4290
+[2026-02-18 14:09:08] __main__ INFO: Epoch 12 Step 100/390 lr 0.100000 loss 0.9092 (0.8919) acc@1 0.6875 (0.6864) acc@5 0.9609 (0.9745)
+[2026-02-18 14:09:21] __main__ INFO: Epoch 12 Step 200/390 lr 0.100000 loss 0.8357 (0.8920) acc@1 0.7188 (0.6856) acc@5 0.9766 (0.9737)
+[2026-02-18 14:09:34] __main__ INFO: Epoch 12 Step 300/390 lr 0.100000 loss 0.8974 (0.8875) acc@1 0.6797 (0.6870) acc@5 0.9609 (0.9739)
+[2026-02-18 14:09:45] __main__ INFO: Epoch 12 Step 390/390 lr 0.100000 loss 0.9059 (0.8824) acc@1 0.6719 (0.6887) acc@5 0.9609 (0.9739)
+[2026-02-18 14:09:45] __main__ INFO: Elapsed 50.97
+[2026-02-18 14:09:45] __main__ INFO: Val 12
+[2026-02-18 14:09:48] __main__ INFO: Epoch 12 loss 1.0074 acc@1 0.6645 acc@5 0.9700
+[2026-02-18 14:09:48] __main__ INFO: Elapsed 2.63
+[2026-02-18 14:09:48] __main__ INFO: Train 13 4680
+[2026-02-18 14:10:01] __main__ INFO: Epoch 13 Step 100/390 lr 0.100000 loss 0.9203 (0.8217) acc@1 0.6875 (0.7102) acc@5 0.9766 (0.9764)
+[2026-02-18 14:10:14] __main__ INFO: Epoch 13 Step 200/390 lr 0.100000 loss 1.0025 (0.8089) acc@1 0.6562 (0.7139) acc@5 0.9766 (0.9789)
+[2026-02-18 14:10:27] __main__ INFO: Epoch 13 Step 300/390 lr 0.100000 loss 0.8239 (0.8112) acc@1 0.7188 (0.7130) acc@5 0.9766 (0.9785)
+[2026-02-18 14:10:39] __main__ INFO: Epoch 13 Step 390/390 lr 0.100000 loss 1.0426 (0.8100) acc@1 0.6094 (0.7134) acc@5 0.9922 (0.9787)
+[2026-02-18 14:10:39] __main__ INFO: Elapsed 51.08
+[2026-02-18 14:10:39] __main__ INFO: Val 13
+[2026-02-18 14:10:42] __main__ INFO: Epoch 13 loss 0.8578 acc@1 0.7110 acc@5 0.9745
+[2026-02-18 14:10:42] __main__ INFO: Elapsed 2.63
+[2026-02-18 14:10:42] __main__ INFO: Train 14 5070
+[2026-02-18 14:10:55] __main__ INFO: Epoch 14 Step 100/390 lr 0.100000 loss 0.7482 (0.7619) acc@1 0.7344 (0.7332) acc@5 0.9922 (0.9811)
+[2026-02-18 14:11:08] __main__ INFO: Epoch 14 Step 200/390 lr 0.100000 loss 0.7088 (0.7680) acc@1 0.7109 (0.7314) acc@5 0.9766 (0.9816)
+[2026-02-18 14:11:21] __main__ INFO: Epoch 14 Step 300/390 lr 0.100000 loss 0.7298 (0.7616) acc@1 0.7344 (0.7347) acc@5 1.0000 (0.9811)
+[2026-02-18 14:11:33] __main__ INFO: Epoch 14 Step 390/390 lr 0.100000 loss 0.9028 (0.7596) acc@1 0.7031 (0.7356) acc@5 0.9766 (0.9808)
+[2026-02-18 14:11:33] __main__ INFO: Elapsed 51.19
+[2026-02-18 14:11:33] __main__ INFO: Val 14
+[2026-02-18 14:11:36] __main__ INFO: Epoch 14 loss 0.8135 acc@1 0.7259 acc@5 0.9774
+[2026-02-18 14:11:36] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:11:36] __main__ INFO: Train 15 5460
+[2026-02-18 14:11:49] __main__ INFO: Epoch 15 Step 100/390 lr 0.100000 loss 0.6148 (0.7204) acc@1 0.7969 (0.7512) acc@5 0.9922 (0.9823)
+[2026-02-18 14:12:02] __main__ INFO: Epoch 15 Step 200/390 lr 0.100000 loss 0.7057 (0.7245) acc@1 0.7344 (0.7473) acc@5 1.0000 (0.9823)
+[2026-02-18 14:12:15] __main__ INFO: Epoch 15 Step 300/390 lr 0.100000 loss 0.6878 (0.7200) acc@1 0.7734 (0.7484) acc@5 0.9922 (0.9826)
+[2026-02-18 14:12:27] __main__ INFO: Epoch 15 Step 390/390 lr 0.100000 loss 0.6784 (0.7132) acc@1 0.7812 (0.7513) acc@5 0.9766 (0.9831)
+[2026-02-18 14:12:27] __main__ INFO: Elapsed 51.12
+[2026-02-18 14:12:27] __main__ INFO: Val 15
+[2026-02-18 14:12:29] __main__ INFO: Epoch 15 loss 0.7822 acc@1 0.7429 acc@5 0.9795
+[2026-02-18 14:12:29] __main__ INFO: Elapsed 2.60
+[2026-02-18 14:12:29] __main__ INFO: Train 16 5850
+[2026-02-18 14:12:42] __main__ INFO: Epoch 16 Step 100/390 lr 0.100000 loss 0.7179 (0.6719) acc@1 0.7656 (0.7670) acc@5 0.9609 (0.9851)
+[2026-02-18 14:12:55] __main__ INFO: Epoch 16 Step 200/390 lr 0.100000 loss 0.6145 (0.6758) acc@1 0.7891 (0.7656) acc@5 0.9844 (0.9849)
+[2026-02-18 14:13:09] __main__ INFO: Epoch 16 Step 300/390 lr 0.100000 loss 0.6427 (0.6732) acc@1 0.7656 (0.7659) acc@5 0.9844 (0.9848)
+[2026-02-18 14:13:21] __main__ INFO: Epoch 16 Step 390/390 lr 0.100000 loss 0.7820 (0.6750) acc@1 0.6875 (0.7658) acc@5 0.9844 (0.9848)
+[2026-02-18 14:13:21] __main__ INFO: Elapsed 51.26
+[2026-02-18 14:13:21] __main__ INFO: Val 16
+[2026-02-18 14:13:23] __main__ INFO: Epoch 16 loss 0.8308 acc@1 0.7413 acc@5 0.9777
+[2026-02-18 14:13:23] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:13:23] __main__ INFO: Train 17 6240
+[2026-02-18 14:13:36] __main__ INFO: Epoch 17 Step 100/390 lr 0.100000 loss 0.5969 (0.6170) acc@1 0.7266 (0.7827) acc@5 1.0000 (0.9877)
+[2026-02-18 14:13:49] __main__ INFO: Epoch 17 Step 200/390 lr 0.100000 loss 0.9030 (0.6307) acc@1 0.6953 (0.7800) acc@5 0.9688 (0.9876)
+[2026-02-18 14:14:03] __main__ INFO: Epoch 17 Step 300/390 lr 0.100000 loss 0.5515 (0.6318) acc@1 0.7812 (0.7793) acc@5 1.0000 (0.9877)
+[2026-02-18 14:14:14] __main__ INFO: Epoch 17 Step 390/390 lr 0.100000 loss 0.6145 (0.6302) acc@1 0.7656 (0.7799) acc@5 0.9922 (0.9875)
+[2026-02-18 14:14:14] __main__ INFO: Elapsed 51.11
+[2026-02-18 14:14:14] __main__ INFO: Val 17
+[2026-02-18 14:14:17] __main__ INFO: Epoch 17 loss 0.9794 acc@1 0.7115 acc@5 0.9791
+[2026-02-18 14:14:17] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:14:17] __main__ INFO: Train 18 6630
+[2026-02-18 14:14:30] __main__ INFO: Epoch 18 Step 100/390 lr 0.100000 loss 0.5209 (0.5909) acc@1 0.7969 (0.7930) acc@5 0.9844 (0.9893)
+[2026-02-18 14:14:43] __main__ INFO: Epoch 18 Step 200/390 lr 0.100000 loss 0.6154 (0.5972) acc@1 0.7812 (0.7914) acc@5 0.9844 (0.9885)
+[2026-02-18 14:14:56] __main__ INFO: Epoch 18 Step 300/390 lr 0.100000 loss 0.7187 (0.6022) acc@1 0.7500 (0.7903) acc@5 0.9844 (0.9882)
+[2026-02-18 14:15:08] __main__ INFO: Epoch 18 Step 390/390 lr 0.100000 loss 0.5575 (0.6012) acc@1 0.8047 (0.7908) acc@5 0.9922 (0.9881)
+[2026-02-18 14:15:08] __main__ INFO: Elapsed 51.14
+[2026-02-18 14:15:08] __main__ INFO: Val 18
+[2026-02-18 14:15:11] __main__ INFO: Epoch 18 loss 0.7982 acc@1 0.7367 acc@5 0.9822
+[2026-02-18 14:15:11] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:15:11] __main__ INFO: Train 19 7020
+[2026-02-18 14:15:24] __main__ INFO: Epoch 19 Step 100/390 lr 0.100000 loss 0.5470 (0.5678) acc@1 0.7891 (0.8030) acc@5 1.0000 (0.9888)
+[2026-02-18 14:15:37] __main__ INFO: Epoch 19 Step 200/390 lr 0.100000 loss 0.7831 (0.5715) acc@1 0.7422 (0.8023) acc@5 0.9766 (0.9889)
+[2026-02-18 14:15:50] __main__ INFO: Epoch 19 Step 300/390 lr 0.100000 loss 0.6463 (0.5698) acc@1 0.7969 (0.8017) acc@5 0.9766 (0.9891)
+[2026-02-18 14:16:02] __main__ INFO: Epoch 19 Step 390/390 lr 0.100000 loss 0.6160 (0.5693) acc@1 0.8047 (0.8021) acc@5 0.9766 (0.9895)
+[2026-02-18 14:16:02] __main__ INFO: Elapsed 51.20
+[2026-02-18 14:16:02] __main__ INFO: Val 19
+[2026-02-18 14:16:05] __main__ INFO: Epoch 19 loss 0.8867 acc@1 0.7824 acc@5 0.9860
+[2026-02-18 14:16:05] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:16:05] __main__ INFO: Train 20 7410
+[2026-02-18 14:16:18] __main__ INFO: Epoch 20 Step 100/390 lr 0.100000 loss 0.4965 (0.5420) acc@1 0.8203 (0.8130) acc@5 1.0000 (0.9906)
+[2026-02-18 14:16:31] __main__ INFO: Epoch 20 Step 200/390 lr 0.100000 loss 0.5801 (0.5465) acc@1 0.8047 (0.8114) acc@5 1.0000 (0.9903)
+[2026-02-18 14:16:44] __main__ INFO: Epoch 20 Step 300/390 lr 0.100000 loss 0.4495 (0.5459) acc@1 0.8594 (0.8117) acc@5 1.0000 (0.9899)
+[2026-02-18 14:16:56] __main__ INFO: Epoch 20 Step 390/390 lr 0.100000 loss 0.4693 (0.5466) acc@1 0.8281 (0.8109) acc@5 0.9922 (0.9899)
+[2026-02-18 14:16:56] __main__ INFO: Elapsed 51.10
+[2026-02-18 14:16:56] __main__ INFO: Val 20
+[2026-02-18 14:16:59] __main__ INFO: Epoch 20 loss 2.3638 acc@1 0.7352 acc@5 0.9603
+[2026-02-18 14:16:59] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:16:59] __main__ INFO: Train 21 7800
+[2026-02-18 14:17:12] __main__ INFO: Epoch 21 Step 100/390 lr 0.100000 loss 0.3169 (0.5123) acc@1 0.8672 (0.8219) acc@5 1.0000 (0.9921)
+[2026-02-18 14:17:24] __main__ INFO: Epoch 21 Step 200/390 lr 0.100000 loss 0.6854 (0.5260) acc@1 0.7812 (0.8176) acc@5 0.9844 (0.9906)
+[2026-02-18 14:17:38] __main__ INFO: Epoch 21 Step 300/390 lr 0.100000 loss 0.5301 (0.5246) acc@1 0.8281 (0.8183) acc@5 0.9844 (0.9909)
+[2026-02-18 14:17:49] __main__ INFO: Epoch 21 Step 390/390 lr 0.100000 loss 0.5143 (0.5245) acc@1 0.8281 (0.8180) acc@5 0.9922 (0.9904)
+[2026-02-18 14:17:50] __main__ INFO: Elapsed 51.01
+[2026-02-18 14:17:50] __main__ INFO: Val 21
+[2026-02-18 14:17:52] __main__ INFO: Epoch 21 loss 0.7322 acc@1 0.7893 acc@5 0.9871
+[2026-02-18 14:17:52] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:17:52] __main__ INFO: Train 22 8190
+[2026-02-18 14:18:05] __main__ INFO: Epoch 22 Step 100/390 lr 0.100000 loss 0.4716 (0.4952) acc@1 0.8203 (0.8270) acc@5 1.0000 (0.9927)
+[2026-02-18 14:18:18] __main__ INFO: Epoch 22 Step 200/390 lr 0.100000 loss 0.4407 (0.5022) acc@1 0.8516 (0.8260) acc@5 1.0000 (0.9923)
+[2026-02-18 14:18:31] __main__ INFO: Epoch 22 Step 300/390 lr 0.100000 loss 0.5461 (0.4993) acc@1 0.8203 (0.8272) acc@5 0.9922 (0.9924)
+[2026-02-18 14:18:43] __main__ INFO: Epoch 22 Step 390/390 lr 0.100000 loss 0.5315 (0.5014) acc@1 0.7969 (0.8271) acc@5 0.9922 (0.9924)
+[2026-02-18 14:18:43] __main__ INFO: Elapsed 51.10
+[2026-02-18 14:18:43] __main__ INFO: Val 22
+[2026-02-18 14:18:46] __main__ INFO: Epoch 22 loss 0.7148 acc@1 0.7774 acc@5 0.9842
+[2026-02-18 14:18:46] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:18:46] __main__ INFO: Train 23 8580
+[2026-02-18 14:18:59] __main__ INFO: Epoch 23 Step 100/390 lr 0.100000 loss 0.3333 (0.4850) acc@1 0.8750 (0.8320) acc@5 0.9922 (0.9923)
+[2026-02-18 14:19:12] __main__ INFO: Epoch 23 Step 200/390 lr 0.100000 loss 0.5731 (0.4901) acc@1 0.8125 (0.8301) acc@5 1.0000 (0.9918)
+[2026-02-18 14:19:25] __main__ INFO: Epoch 23 Step 300/390 lr 0.100000 loss 0.4483 (0.4878) acc@1 0.8359 (0.8308) acc@5 0.9922 (0.9916)
+[2026-02-18 14:19:37] __main__ INFO: Epoch 23 Step 390/390 lr 0.100000 loss 0.4721 (0.4883) acc@1 0.8359 (0.8303) acc@5 0.9922 (0.9917)
+[2026-02-18 14:19:37] __main__ INFO: Elapsed 51.19
+[2026-02-18 14:19:37] __main__ INFO: Val 23
+[2026-02-18 14:19:40] __main__ INFO: Epoch 23 loss 0.6917 acc@1 0.7894 acc@5 0.9864
+[2026-02-18 14:19:40] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:19:40] __main__ INFO: Train 24 8970
+[2026-02-18 14:19:53] __main__ INFO: Epoch 24 Step 100/390 lr 0.100000 loss 0.3554 (0.4666) acc@1 0.8828 (0.8369) acc@5 1.0000 (0.9930)
+[2026-02-18 14:20:06] __main__ INFO: Epoch 24 Step 200/390 lr 0.100000 loss 0.5212 (0.4697) acc@1 0.8125 (0.8364) acc@5 1.0000 (0.9928)
+[2026-02-18 14:20:19] __main__ INFO: Epoch 24 Step 300/390 lr 0.100000 loss 0.4143 (0.4725) acc@1 0.8359 (0.8353) acc@5 1.0000 (0.9927)
+[2026-02-18 14:20:31] __main__ INFO: Epoch 24 Step 390/390 lr 0.100000 loss 0.4900 (0.4758) acc@1 0.8438 (0.8347) acc@5 0.9922 (0.9924)
+[2026-02-18 14:20:31] __main__ INFO: Elapsed 51.02
+[2026-02-18 14:20:31] __main__ INFO: Val 24
+[2026-02-18 14:20:33] __main__ INFO: Epoch 24 loss 0.6170 acc@1 0.7965 acc@5 0.9887
+[2026-02-18 14:20:33] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:20:33] __main__ INFO: Train 25 9360
+[2026-02-18 14:20:47] __main__ INFO: Epoch 25 Step 100/390 lr 0.100000 loss 0.6361 (0.4565) acc@1 0.8047 (0.8401) acc@5 1.0000 (0.9936)
+[2026-02-18 14:21:00] __main__ INFO: Epoch 25 Step 200/390 lr 0.100000 loss 0.4051 (0.4514) acc@1 0.8359 (0.8413) acc@5 1.0000 (0.9937)
+[2026-02-18 14:21:13] __main__ INFO: Epoch 25 Step 300/390 lr 0.100000 loss 0.5358 (0.4587) acc@1 0.7891 (0.8388) acc@5 0.9844 (0.9929)
+[2026-02-18 14:21:25] __main__ INFO: Epoch 25 Step 390/390 lr 0.100000 loss 0.4126 (0.4627) acc@1 0.8594 (0.8384) acc@5 1.0000 (0.9926)
+[2026-02-18 14:21:25] __main__ INFO: Elapsed 51.07
+[2026-02-18 14:21:25] __main__ INFO: Val 25
+[2026-02-18 14:21:27] __main__ INFO: Epoch 25 loss 0.6986 acc@1 0.7820 acc@5 0.9842
+[2026-02-18 14:21:27] __main__ INFO: Elapsed 2.66
+[2026-02-18 14:21:27] __main__ INFO: Train 26 9750
+[2026-02-18 14:21:40] __main__ INFO: Epoch 26 Step 100/390 lr 0.100000 loss 0.3484 (0.4319) acc@1 0.8672 (0.8524) acc@5 1.0000 (0.9936)
+[2026-02-18 14:21:53] __main__ INFO: Epoch 26 Step 200/390 lr 0.100000 loss 0.4119 (0.4425) acc@1 0.8594 (0.8465) acc@5 0.9922 (0.9933)
+[2026-02-18 14:22:06] __main__ INFO: Epoch 26 Step 300/390 lr 0.100000 loss 0.4711 (0.4438) acc@1 0.8516 (0.8466) acc@5 0.9922 (0.9932)
+[2026-02-18 14:22:18] __main__ INFO: Epoch 26 Step 390/390 lr 0.100000 loss 0.3736 (0.4457) acc@1 0.8672 (0.8461) acc@5 1.0000 (0.9930)
+[2026-02-18 14:22:18] __main__ INFO: Elapsed 51.13
+[2026-02-18 14:22:18] __main__ INFO: Val 26
+[2026-02-18 14:22:21] __main__ INFO: Epoch 26 loss 0.6329 acc@1 0.7963 acc@5 0.9857
+[2026-02-18 14:22:21] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:22:21] __main__ INFO: Train 27 10140
+[2026-02-18 14:22:34] __main__ INFO: Epoch 27 Step 100/390 lr 0.100000 loss 0.3233 (0.4188) acc@1 0.8828 (0.8559) acc@5 1.0000 (0.9952)
+[2026-02-18 14:22:47] __main__ INFO: Epoch 27 Step 200/390 lr 0.100000 loss 0.4888 (0.4283) acc@1 0.7812 (0.8504) acc@5 1.0000 (0.9946)
+[2026-02-18 14:23:00] __main__ INFO: Epoch 27 Step 300/390 lr 0.100000 loss 0.4167 (0.4308) acc@1 0.8750 (0.8505) acc@5 0.9766 (0.9945)
+[2026-02-18 14:23:12] __main__ INFO: Epoch 27 Step 390/390 lr 0.100000 loss 0.3663 (0.4345) acc@1 0.8359 (0.8490) acc@5 1.0000 (0.9942)
+[2026-02-18 14:23:12] __main__ INFO: Elapsed 51.09
+[2026-02-18 14:23:12] __main__ INFO: Val 27
+[2026-02-18 14:23:15] __main__ INFO: Epoch 27 loss 0.5459 acc@1 0.8140 acc@5 0.9905
+[2026-02-18 14:23:15] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:23:15] __main__ INFO: Train 28 10530
+[2026-02-18 14:23:28] __main__ INFO: Epoch 28 Step 100/390 lr 0.100000 loss 0.3755 (0.4162) acc@1 0.8672 (0.8562) acc@5 0.9922 (0.9948)
+[2026-02-18 14:23:41] __main__ INFO: Epoch 28 Step 200/390 lr 0.100000 loss 0.4457 (0.4138) acc@1 0.8203 (0.8558) acc@5 0.9844 (0.9948)
+[2026-02-18 14:23:54] __main__ INFO: Epoch 28 Step 300/390 lr 0.100000 loss 0.5166 (0.4159) acc@1 0.8281 (0.8560) acc@5 0.9844 (0.9946)
+[2026-02-18 14:24:06] __main__ INFO: Epoch 28 Step 390/390 lr 0.100000 loss 0.3886 (0.4196) acc@1 0.8750 (0.8538) acc@5 1.0000 (0.9945)
+[2026-02-18 14:24:06] __main__ INFO: Elapsed 50.91
+[2026-02-18 14:24:06] __main__ INFO: Val 28
+[2026-02-18 14:24:08] __main__ INFO: Epoch 28 loss 0.6232 acc@1 0.7923 acc@5 0.9869
+[2026-02-18 14:24:08] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:24:08] __main__ INFO: Train 29 10920
+[2026-02-18 14:24:22] __main__ INFO: Epoch 29 Step 100/390 lr 0.100000 loss 0.3887 (0.3949) acc@1 0.8516 (0.8641) acc@5 1.0000 (0.9946)
+[2026-02-18 14:24:34] __main__ INFO: Epoch 29 Step 200/390 lr 0.100000 loss 0.4035 (0.3992) acc@1 0.8828 (0.8633) acc@5 0.9922 (0.9949)
+[2026-02-18 14:24:48] __main__ INFO: Epoch 29 Step 300/390 lr 0.100000 loss 0.4231 (0.4072) acc@1 0.8750 (0.8602) acc@5 0.9922 (0.9938)
+[2026-02-18 14:24:59] __main__ INFO: Epoch 29 Step 390/390 lr 0.100000 loss 0.4854 (0.4112) acc@1 0.8359 (0.8584) acc@5 0.9844 (0.9939)
+[2026-02-18 14:25:00] __main__ INFO: Elapsed 51.14
+[2026-02-18 14:25:00] __main__ INFO: Val 29
+[2026-02-18 14:25:02] __main__ INFO: Epoch 29 loss 0.5302 acc@1 0.8234 acc@5 0.9906
+[2026-02-18 14:25:02] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:25:02] __main__ INFO: Train 30 11310
+[2026-02-18 14:25:15] __main__ INFO: Epoch 30 Step 100/390 lr 0.100000 loss 0.4133 (0.3948) acc@1 0.8828 (0.8634) acc@5 0.9922 (0.9948)
+[2026-02-18 14:25:28] __main__ INFO: Epoch 30 Step 200/390 lr 0.100000 loss 0.3643 (0.4022) acc@1 0.8594 (0.8607) acc@5 1.0000 (0.9950)
+[2026-02-18 14:25:41] __main__ INFO: Epoch 30 Step 300/390 lr 0.100000 loss 0.4429 (0.4008) acc@1 0.8438 (0.8607) acc@5 0.9922 (0.9949)
+[2026-02-18 14:25:53] __main__ INFO: Epoch 30 Step 390/390 lr 0.100000 loss 0.4666 (0.4016) acc@1 0.8281 (0.8606) acc@5 0.9922 (0.9948)
+[2026-02-18 14:25:53] __main__ INFO: Elapsed 51.05
+[2026-02-18 14:25:53] __main__ INFO: Val 30
+[2026-02-18 14:25:56] __main__ INFO: Epoch 30 loss 0.5543 acc@1 0.8192 acc@5 0.9914
+[2026-02-18 14:25:56] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:25:56] __main__ INFO: Train 31 11700
+[2026-02-18 14:26:09] __main__ INFO: Epoch 31 Step 100/390 lr 0.100000 loss 0.3572 (0.3771) acc@1 0.8906 (0.8702) acc@5 1.0000 (0.9950)
+[2026-02-18 14:26:22] __main__ INFO: Epoch 31 Step 200/390 lr 0.100000 loss 0.2833 (0.3909) acc@1 0.8984 (0.8653) acc@5 1.0000 (0.9952)
+[2026-02-18 14:26:35] __main__ INFO: Epoch 31 Step 300/390 lr 0.100000 loss 0.3133 (0.3868) acc@1 0.9141 (0.8670) acc@5 1.0000 (0.9955)
+[2026-02-18 14:26:47] __main__ INFO: Epoch 31 Step 390/390 lr 0.100000 loss 0.3269 (0.3914) acc@1 0.8672 (0.8651) acc@5 1.0000 (0.9953)
+[2026-02-18 14:26:47] __main__ INFO: Elapsed 51.16
+[2026-02-18 14:26:47] __main__ INFO: Val 31
+[2026-02-18 14:26:50] __main__ INFO: Epoch 31 loss 0.7199 acc@1 0.7891 acc@5 0.9845
+[2026-02-18 14:26:50] __main__ INFO: Elapsed 2.68
+[2026-02-18 14:26:50] __main__ INFO: Train 32 12090
+[2026-02-18 14:27:03] __main__ INFO: Epoch 32 Step 100/390 lr 0.100000 loss 0.4171 (0.3732) acc@1 0.8672 (0.8734) acc@5 1.0000 (0.9946)
+[2026-02-18 14:27:16] __main__ INFO: Epoch 32 Step 200/390 lr 0.100000 loss 0.4241 (0.3840) acc@1 0.8438 (0.8661) acc@5 0.9922 (0.9952)
+[2026-02-18 14:27:29] __main__ INFO: Epoch 32 Step 300/390 lr 0.100000 loss 0.4079 (0.3802) acc@1 0.8828 (0.8675) acc@5 1.0000 (0.9953)
+[2026-02-18 14:27:41] __main__ INFO: Epoch 32 Step 390/390 lr 0.100000 loss 0.3670 (0.3808) acc@1 0.8750 (0.8680) acc@5 1.0000 (0.9953)
+[2026-02-18 14:27:41] __main__ INFO: Elapsed 51.18
+[2026-02-18 14:27:41] __main__ INFO: Val 32
+[2026-02-18 14:27:44] __main__ INFO: Epoch 32 loss 0.5293 acc@1 0.8335 acc@5 0.9893
+[2026-02-18 14:27:44] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:27:44] __main__ INFO: Train 33 12480
+[2026-02-18 14:27:57] __main__ INFO: Epoch 33 Step 100/390 lr 0.100000 loss 0.2988 (0.3636) acc@1 0.8906 (0.8723) acc@5 1.0000 (0.9958)
+[2026-02-18 14:28:10] __main__ INFO: Epoch 33 Step 200/390 lr 0.100000 loss 0.4081 (0.3614) acc@1 0.8203 (0.8736) acc@5 1.0000 (0.9957)
+[2026-02-18 14:28:23] __main__ INFO: Epoch 33 Step 300/390 lr 0.100000 loss 0.3498 (0.3675) acc@1 0.8672 (0.8722) acc@5 1.0000 (0.9957)
+[2026-02-18 14:28:35] __main__ INFO: Epoch 33 Step 390/390 lr 0.100000 loss 0.4397 (0.3704) acc@1 0.8594 (0.8718) acc@5 0.9844 (0.9956)
+[2026-02-18 14:28:35] __main__ INFO: Elapsed 51.23
+[2026-02-18 14:28:35] __main__ INFO: Val 33
+[2026-02-18 14:28:37] __main__ INFO: Epoch 33 loss 0.6218 acc@1 0.7991 acc@5 0.9911
+[2026-02-18 14:28:37] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:28:37] __main__ INFO: Train 34 12870
+[2026-02-18 14:28:51] __main__ INFO: Epoch 34 Step 100/390 lr 0.100000 loss 0.3942 (0.3482) acc@1 0.8281 (0.8777) acc@5 1.0000 (0.9970)
+[2026-02-18 14:29:03] __main__ INFO: Epoch 34 Step 200/390 lr 0.100000 loss 0.5853 (0.3593) acc@1 0.8359 (0.8735) acc@5 0.9844 (0.9966)
+[2026-02-18 14:29:17] __main__ INFO: Epoch 34 Step 300/390 lr 0.100000 loss 0.4417 (0.3677) acc@1 0.8359 (0.8704) acc@5 1.0000 (0.9962)
+[2026-02-18 14:29:28] __main__ INFO: Epoch 34 Step 390/390 lr 0.100000 loss 0.3487 (0.3695) acc@1 0.8672 (0.8706) acc@5 1.0000 (0.9961)
+[2026-02-18 14:29:28] __main__ INFO: Elapsed 50.95
+[2026-02-18 14:29:28] __main__ INFO: Val 34
+[2026-02-18 14:29:31] __main__ INFO: Epoch 34 loss 0.4999 acc@1 0.8392 acc@5 0.9928
+[2026-02-18 14:29:31] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:29:31] __main__ INFO: Train 35 13260
+[2026-02-18 14:29:44] __main__ INFO: Epoch 35 Step 100/390 lr 0.100000 loss 0.3522 (0.3428) acc@1 0.8750 (0.8780) acc@5 0.9922 (0.9965)
+[2026-02-18 14:29:57] __main__ INFO: Epoch 35 Step 200/390 lr 0.100000 loss 0.3416 (0.3554) acc@1 0.8672 (0.8764) acc@5 1.0000 (0.9957)
+[2026-02-18 14:30:10] __main__ INFO: Epoch 35 Step 300/390 lr 0.100000 loss 0.3250 (0.3545) acc@1 0.8906 (0.8765) acc@5 1.0000 (0.9958)
+[2026-02-18 14:30:22] __main__ INFO: Epoch 35 Step 390/390 lr 0.100000 loss 0.3916 (0.3579) acc@1 0.8672 (0.8753) acc@5 1.0000 (0.9959)
+[2026-02-18 14:30:22] __main__ INFO: Elapsed 51.21
+[2026-02-18 14:30:22] __main__ INFO: Val 35
+[2026-02-18 14:30:25] __main__ INFO: Epoch 35 loss 0.4954 acc@1 0.8379 acc@5 0.9927
+[2026-02-18 14:30:25] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:30:25] __main__ INFO: Train 36 13650
+[2026-02-18 14:30:38] __main__ INFO: Epoch 36 Step 100/390 lr 0.100000 loss 0.3732 (0.3347) acc@1 0.9062 (0.8882) acc@5 0.9922 (0.9957)
+[2026-02-18 14:30:51] __main__ INFO: Epoch 36 Step 200/390 lr 0.100000 loss 0.3938 (0.3485) acc@1 0.8672 (0.8794) acc@5 1.0000 (0.9957)
+[2026-02-18 14:31:04] __main__ INFO: Epoch 36 Step 300/390 lr 0.100000 loss 0.5162 (0.3519) acc@1 0.7969 (0.8773) acc@5 0.9922 (0.9957)
+[2026-02-18 14:31:16] __main__ INFO: Epoch 36 Step 390/390 lr 0.100000 loss 0.4214 (0.3507) acc@1 0.8516 (0.8778) acc@5 0.9922 (0.9959)
+[2026-02-18 14:31:16] __main__ INFO: Elapsed 51.32
+[2026-02-18 14:31:16] __main__ INFO: Val 36
+[2026-02-18 14:31:19] __main__ INFO: Epoch 36 loss 0.5186 acc@1 0.8344 acc@5 0.9926
+[2026-02-18 14:31:19] __main__ INFO: Elapsed 2.66
+[2026-02-18 14:31:19] __main__ INFO: Train 37 14040
+[2026-02-18 14:31:32] __main__ INFO: Epoch 37 Step 100/390 lr 0.100000 loss 0.4182 (0.3455) acc@1 0.8828 (0.8796) acc@5 1.0000 (0.9962)
+[2026-02-18 14:31:45] __main__ INFO: Epoch 37 Step 200/390 lr 0.100000 loss 0.3193 (0.3421) acc@1 0.8828 (0.8797) acc@5 1.0000 (0.9966)
+[2026-02-18 14:31:58] __main__ INFO: Epoch 37 Step 300/390 lr 0.100000 loss 0.2932 (0.3447) acc@1 0.8906 (0.8797) acc@5 1.0000 (0.9964)
+[2026-02-18 14:32:10] __main__ INFO: Epoch 37 Step 390/390 lr 0.100000 loss 0.3297 (0.3439) acc@1 0.8750 (0.8803) acc@5 1.0000 (0.9964)
+[2026-02-18 14:32:10] __main__ INFO: Elapsed 51.21
+[2026-02-18 14:32:10] __main__ INFO: Val 37
+[2026-02-18 14:32:13] __main__ INFO: Epoch 37 loss 0.5405 acc@1 0.8231 acc@5 0.9900
+[2026-02-18 14:32:13] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:32:13] __main__ INFO: Train 38 14430
+[2026-02-18 14:32:26] __main__ INFO: Epoch 38 Step 100/390 lr 0.100000 loss 0.3134 (0.3344) acc@1 0.9062 (0.8854) acc@5 0.9922 (0.9958)
+[2026-02-18 14:32:39] __main__ INFO: Epoch 38 Step 200/390 lr 0.100000 loss 0.3683 (0.3338) acc@1 0.8594 (0.8846) acc@5 1.0000 (0.9960)
+[2026-02-18 14:32:52] __main__ INFO: Epoch 38 Step 300/390 lr 0.100000 loss 0.2861 (0.3327) acc@1 0.8906 (0.8851) acc@5 1.0000 (0.9963)
+[2026-02-18 14:33:04] __main__ INFO: Epoch 38 Step 390/390 lr 0.100000 loss 0.2846 (0.3325) acc@1 0.8906 (0.8846) acc@5 1.0000 (0.9965)
+[2026-02-18 14:33:04] __main__ INFO: Elapsed 51.05
+[2026-02-18 14:33:04] __main__ INFO: Val 38
+[2026-02-18 14:33:07] __main__ INFO: Epoch 38 loss 0.5823 acc@1 0.8199 acc@5 0.9930
+[2026-02-18 14:33:07] __main__ INFO: Elapsed 2.66
+[2026-02-18 14:33:07] __main__ INFO: Train 39 14820
+[2026-02-18 14:33:20] __main__ INFO: Epoch 39 Step 100/390 lr 0.100000 loss 0.2361 (0.3202) acc@1 0.9219 (0.8903) acc@5 1.0000 (0.9969)
+[2026-02-18 14:33:33] __main__ INFO: Epoch 39 Step 200/390 lr 0.100000 loss 0.3636 (0.3162) acc@1 0.8672 (0.8906) acc@5 1.0000 (0.9968)
+[2026-02-18 14:33:46] __main__ INFO: Epoch 39 Step 300/390 lr 0.100000 loss 0.2476 (0.3224) acc@1 0.9141 (0.8892) acc@5 1.0000 (0.9962)
+[2026-02-18 14:33:58] __main__ INFO: Epoch 39 Step 390/390 lr 0.100000 loss 0.3605 (0.3249) acc@1 0.8750 (0.8880) acc@5 1.0000 (0.9964)
+[2026-02-18 14:33:58] __main__ INFO: Elapsed 51.23
+[2026-02-18 14:33:58] __main__ INFO: Val 39
+[2026-02-18 14:34:00] __main__ INFO: Epoch 39 loss 0.5470 acc@1 0.8234 acc@5 0.9934
+[2026-02-18 14:34:00] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:34:00] __main__ INFO: Train 40 15210
+[2026-02-18 14:34:13] __main__ INFO: Epoch 40 Step 100/390 lr 0.100000 loss 0.2409 (0.3103) acc@1 0.8984 (0.8934) acc@5 1.0000 (0.9968)
+[2026-02-18 14:34:26] __main__ INFO: Epoch 40 Step 200/390 lr 0.100000 loss 0.2514 (0.3168) acc@1 0.9062 (0.8904) acc@5 1.0000 (0.9963)
+[2026-02-18 14:34:40] __main__ INFO: Epoch 40 Step 300/390 lr 0.100000 loss 0.2736 (0.3196) acc@1 0.9141 (0.8899) acc@5 0.9922 (0.9963)
+[2026-02-18 14:34:51] __main__ INFO: Epoch 40 Step 390/390 lr 0.100000 loss 0.2373 (0.3202) acc@1 0.9531 (0.8896) acc@5 1.0000 (0.9965)
+[2026-02-18 14:34:51] __main__ INFO: Elapsed 51.01
+[2026-02-18 14:34:51] __main__ INFO: Val 40
+[2026-02-18 14:34:54] __main__ INFO: Epoch 40 loss 0.5322 acc@1 0.8318 acc@5 0.9921
+[2026-02-18 14:34:54] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:34:54] __main__ INFO: Train 41 15600
+[2026-02-18 14:35:07] __main__ INFO: Epoch 41 Step 100/390 lr 0.100000 loss 0.2600 (0.2982) acc@1 0.9062 (0.8966) acc@5 1.0000 (0.9975)
+[2026-02-18 14:35:20] __main__ INFO: Epoch 41 Step 200/390 lr 0.100000 loss 0.3805 (0.3040) acc@1 0.8828 (0.8935) acc@5 0.9922 (0.9971)
+[2026-02-18 14:35:33] __main__ INFO: Epoch 41 Step 300/390 lr 0.100000 loss 0.2192 (0.3116) acc@1 0.9375 (0.8913) acc@5 1.0000 (0.9970)
+[2026-02-18 14:35:45] __main__ INFO: Epoch 41 Step 390/390 lr 0.100000 loss 0.1968 (0.3131) acc@1 0.9375 (0.8912) acc@5 1.0000 (0.9970)
+[2026-02-18 14:35:45] __main__ INFO: Elapsed 51.30
+[2026-02-18 14:35:45] __main__ INFO: Val 41
+[2026-02-18 14:35:48] __main__ INFO: Epoch 41 loss 0.5387 acc@1 0.8272 acc@5 0.9914
+[2026-02-18 14:35:48] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:35:48] __main__ INFO: Train 42 15990
+[2026-02-18 14:36:01] __main__ INFO: Epoch 42 Step 100/390 lr 0.100000 loss 0.2989 (0.2903) acc@1 0.9219 (0.8977) acc@5 1.0000 (0.9971)
+[2026-02-18 14:36:14] __main__ INFO: Epoch 42 Step 200/390 lr 0.100000 loss 0.3182 (0.3017) acc@1 0.8906 (0.8954) acc@5 1.0000 (0.9973)
+[2026-02-18 14:36:27] __main__ INFO: Epoch 42 Step 300/390 lr 0.100000 loss 0.2283 (0.3067) acc@1 0.9219 (0.8931) acc@5 1.0000 (0.9973)
+[2026-02-18 14:36:39] __main__ INFO: Epoch 42 Step 390/390 lr 0.100000 loss 0.3617 (0.3100) acc@1 0.8828 (0.8920) acc@5 1.0000 (0.9973)
+[2026-02-18 14:36:39] __main__ INFO: Elapsed 51.45
+[2026-02-18 14:36:39] __main__ INFO: Val 42
+[2026-02-18 14:36:42] __main__ INFO: Epoch 42 loss 0.5008 acc@1 0.8366 acc@5 0.9928
+[2026-02-18 14:36:42] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:36:42] __main__ INFO: Train 43 16380
+[2026-02-18 14:36:55] __main__ INFO: Epoch 43 Step 100/390 lr 0.100000 loss 0.2877 (0.2812) acc@1 0.9062 (0.8998) acc@5 1.0000 (0.9976)
+[2026-02-18 14:37:08] __main__ INFO: Epoch 43 Step 200/390 lr 0.100000 loss 0.2222 (0.2910) acc@1 0.9141 (0.8971) acc@5 1.0000 (0.9976)
+[2026-02-18 14:37:21] __main__ INFO: Epoch 43 Step 300/390 lr 0.100000 loss 0.2920 (0.2969) acc@1 0.9062 (0.8950) acc@5 0.9922 (0.9977)
+[2026-02-18 14:37:33] __main__ INFO: Epoch 43 Step 390/390 lr 0.100000 loss 0.2088 (0.2980) acc@1 0.9375 (0.8953) acc@5 1.0000 (0.9975)
+[2026-02-18 14:37:33] __main__ INFO: Elapsed 51.10
+[2026-02-18 14:37:33] __main__ INFO: Val 43
+[2026-02-18 14:37:36] __main__ INFO: Epoch 43 loss 0.5025 acc@1 0.8415 acc@5 0.9920
+[2026-02-18 14:37:36] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:37:36] __main__ INFO: Train 44 16770
+[2026-02-18 14:37:49] __main__ INFO: Epoch 44 Step 100/390 lr 0.100000 loss 0.3741 (0.2834) acc@1 0.8828 (0.9015) acc@5 0.9922 (0.9978)
+[2026-02-18 14:38:02] __main__ INFO: Epoch 44 Step 200/390 lr 0.100000 loss 0.3057 (0.2883) acc@1 0.8906 (0.8984) acc@5 1.0000 (0.9973)
+[2026-02-18 14:38:15] __main__ INFO: Epoch 44 Step 300/390 lr 0.100000 loss 0.1949 (0.2949) acc@1 0.9531 (0.8953) acc@5 1.0000 (0.9972)
+[2026-02-18 14:38:27] __main__ INFO: Epoch 44 Step 390/390 lr 0.100000 loss 0.3236 (0.2979) acc@1 0.9062 (0.8954) acc@5 1.0000 (0.9972)
+[2026-02-18 14:38:27] __main__ INFO: Elapsed 50.92
+[2026-02-18 14:38:27] __main__ INFO: Val 44
+[2026-02-18 14:38:29] __main__ INFO: Epoch 44 loss 0.5147 acc@1 0.8399 acc@5 0.9934
+[2026-02-18 14:38:29] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:38:29] __main__ INFO: Train 45 17160
+[2026-02-18 14:38:43] __main__ INFO: Epoch 45 Step 100/390 lr 0.100000 loss 0.3401 (0.2739) acc@1 0.8750 (0.9039) acc@5 0.9922 (0.9978)
+[2026-02-18 14:38:55] __main__ INFO: Epoch 45 Step 200/390 lr 0.100000 loss 0.4186 (0.2874) acc@1 0.8828 (0.9005) acc@5 0.9922 (0.9973)
+[2026-02-18 14:39:09] __main__ INFO: Epoch 45 Step 300/390 lr 0.100000 loss 0.2340 (0.2926) acc@1 0.9062 (0.8980) acc@5 1.0000 (0.9974)
+[2026-02-18 14:39:20] __main__ INFO: Epoch 45 Step 390/390 lr 0.100000 loss 0.3201 (0.2917) acc@1 0.9062 (0.8984) acc@5 1.0000 (0.9974)
+[2026-02-18 14:39:20] __main__ INFO: Elapsed 50.95
+[2026-02-18 14:39:20] __main__ INFO: Val 45
+[2026-02-18 14:39:23] __main__ INFO: Epoch 45 loss 0.4778 acc@1 0.8454 acc@5 0.9934
+[2026-02-18 14:39:23] __main__ INFO: Elapsed 2.63
+[2026-02-18 14:39:23] __main__ INFO: Train 46 17550
+[2026-02-18 14:39:36] __main__ INFO: Epoch 46 Step 100/390 lr 0.100000 loss 0.3963 (0.2714) acc@1 0.8750 (0.9033) acc@5 0.9844 (0.9977)
+[2026-02-18 14:39:49] __main__ INFO: Epoch 46 Step 200/390 lr 0.100000 loss 0.2828 (0.2829) acc@1 0.8672 (0.8998) acc@5 1.0000 (0.9980)
+[2026-02-18 14:40:02] __main__ INFO: Epoch 46 Step 300/390 lr 0.100000 loss 0.3338 (0.2866) acc@1 0.8906 (0.8987) acc@5 0.9922 (0.9977)
+[2026-02-18 14:40:14] __main__ INFO: Epoch 46 Step 390/390 lr 0.100000 loss 0.3309 (0.2864) acc@1 0.8672 (0.8988) acc@5 1.0000 (0.9977)
+[2026-02-18 14:40:14] __main__ INFO: Elapsed 50.98
+[2026-02-18 14:40:14] __main__ INFO: Val 46
+[2026-02-18 14:40:17] __main__ INFO: Epoch 46 loss 0.4737 acc@1 0.8456 acc@5 0.9918
+[2026-02-18 14:40:17] __main__ INFO: Elapsed 2.63
+[2026-02-18 14:40:17] __main__ INFO: Train 47 17940
+[2026-02-18 14:40:30] __main__ INFO: Epoch 47 Step 100/390 lr 0.100000 loss 0.4103 (0.2693) acc@1 0.8281 (0.9061) acc@5 1.0000 (0.9980)
+[2026-02-18 14:40:43] __main__ INFO: Epoch 47 Step 200/390 lr 0.100000 loss 0.3448 (0.2788) acc@1 0.8672 (0.9033) acc@5 1.0000 (0.9979)
+[2026-02-18 14:40:56] __main__ INFO: Epoch 47 Step 300/390 lr 0.100000 loss 0.3318 (0.2804) acc@1 0.8516 (0.9032) acc@5 1.0000 (0.9978)
+[2026-02-18 14:41:08] __main__ INFO: Epoch 47 Step 390/390 lr 0.100000 loss 0.4335 (0.2824) acc@1 0.8594 (0.9023) acc@5 0.9844 (0.9978)
+[2026-02-18 14:41:08] __main__ INFO: Elapsed 51.12
+[2026-02-18 14:41:08] __main__ INFO: Val 47
+[2026-02-18 14:41:10] __main__ INFO: Epoch 47 loss 0.5669 acc@1 0.8314 acc@5 0.9913
+[2026-02-18 14:41:10] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:41:10] __main__ INFO: Train 48 18330
+[2026-02-18 14:41:24] __main__ INFO: Epoch 48 Step 100/390 lr 0.100000 loss 0.2614 (0.2639) acc@1 0.9141 (0.9089) acc@5 1.0000 (0.9980)
+[2026-02-18 14:41:36] __main__ INFO: Epoch 48 Step 200/390 lr 0.100000 loss 0.3571 (0.2631) acc@1 0.8828 (0.9084) acc@5 1.0000 (0.9980)
+[2026-02-18 14:41:50] __main__ INFO: Epoch 48 Step 300/390 lr 0.100000 loss 0.3634 (0.2729) acc@1 0.8750 (0.9041) acc@5 1.0000 (0.9977)
+[2026-02-18 14:42:02] __main__ INFO: Epoch 48 Step 390/390 lr 0.100000 loss 0.2860 (0.2767) acc@1 0.9062 (0.9028) acc@5 0.9766 (0.9975)
+[2026-02-18 14:42:02] __main__ INFO: Elapsed 51.16
+[2026-02-18 14:42:02] __main__ INFO: Val 48
+[2026-02-18 14:42:04] __main__ INFO: Epoch 48 loss 0.5447 acc@1 0.8332 acc@5 0.9899
+[2026-02-18 14:42:04] __main__ INFO: Elapsed 2.63
+[2026-02-18 14:42:04] __main__ INFO: Train 49 18720
+[2026-02-18 14:42:17] __main__ INFO: Epoch 49 Step 100/390 lr 0.100000 loss 0.2342 (0.2681) acc@1 0.9062 (0.9042) acc@5 1.0000 (0.9974)
+[2026-02-18 14:42:30] __main__ INFO: Epoch 49 Step 200/390 lr 0.100000 loss 0.2778 (0.2717) acc@1 0.8828 (0.9048) acc@5 0.9922 (0.9975)
+[2026-02-18 14:42:43] __main__ INFO: Epoch 49 Step 300/390 lr 0.100000 loss 0.2991 (0.2732) acc@1 0.8828 (0.9052) acc@5 0.9922 (0.9975)
+[2026-02-18 14:42:55] __main__ INFO: Epoch 49 Step 390/390 lr 0.100000 loss 0.3812 (0.2765) acc@1 0.8750 (0.9031) acc@5 1.0000 (0.9975)
+[2026-02-18 14:42:55] __main__ INFO: Elapsed 51.05
+[2026-02-18 14:42:55] __main__ INFO: Val 49
+[2026-02-18 14:42:58] __main__ INFO: Epoch 49 loss 0.5488 acc@1 0.8211 acc@5 0.9923
+[2026-02-18 14:42:58] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:42:58] __main__ INFO: Train 50 19110
+[2026-02-18 14:43:11] __main__ INFO: Epoch 50 Step 100/390 lr 0.100000 loss 0.1662 (0.2543) acc@1 0.9453 (0.9131) acc@5 1.0000 (0.9983)
+[2026-02-18 14:43:24] __main__ INFO: Epoch 50 Step 200/390 lr 0.100000 loss 0.2941 (0.2662) acc@1 0.9297 (0.9084) acc@5 0.9922 (0.9979)
+[2026-02-18 14:43:37] __main__ INFO: Epoch 50 Step 300/390 lr 0.100000 loss 0.2226 (0.2682) acc@1 0.9297 (0.9069) acc@5 1.0000 (0.9978)
+[2026-02-18 14:43:49] __main__ INFO: Epoch 50 Step 390/390 lr 0.100000 loss 0.2812 (0.2740) acc@1 0.9375 (0.9053) acc@5 0.9922 (0.9977)
+[2026-02-18 14:43:49] __main__ INFO: Elapsed 50.93
+[2026-02-18 14:43:49] __main__ INFO: Val 50
+[2026-02-18 14:43:52] __main__ INFO: Epoch 50 loss 0.5028 acc@1 0.8436 acc@5 0.9922
+[2026-02-18 14:43:52] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:43:52] __main__ INFO: Train 51 19500
+[2026-02-18 14:44:05] __main__ INFO: Epoch 51 Step 100/390 lr 0.100000 loss 0.2196 (0.2376) acc@1 0.8984 (0.9195) acc@5 1.0000 (0.9985)
+[2026-02-18 14:44:18] __main__ INFO: Epoch 51 Step 200/390 lr 0.100000 loss 0.3716 (0.2532) acc@1 0.8828 (0.9127) acc@5 1.0000 (0.9982)
+[2026-02-18 14:44:31] __main__ INFO: Epoch 51 Step 300/390 lr 0.100000 loss 0.4145 (0.2561) acc@1 0.8594 (0.9110) acc@5 0.9922 (0.9980)
+[2026-02-18 14:44:43] __main__ INFO: Epoch 51 Step 390/390 lr 0.100000 loss 0.1999 (0.2605) acc@1 0.9297 (0.9093) acc@5 1.0000 (0.9978)
+[2026-02-18 14:44:43] __main__ INFO: Elapsed 51.34
+[2026-02-18 14:44:43] __main__ INFO: Val 51
+[2026-02-18 14:44:46] __main__ INFO: Epoch 51 loss 0.5466 acc@1 0.8270 acc@5 0.9929
+[2026-02-18 14:44:46] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:44:46] __main__ INFO: Train 52 19890
+[2026-02-18 14:44:59] __main__ INFO: Epoch 52 Step 100/390 lr 0.100000 loss 0.2083 (0.2567) acc@1 0.9453 (0.9078) acc@5 1.0000 (0.9985)
+[2026-02-18 14:45:12] __main__ INFO: Epoch 52 Step 200/390 lr 0.100000 loss 0.2053 (0.2538) acc@1 0.9141 (0.9104) acc@5 1.0000 (0.9983)
+[2026-02-18 14:45:25] __main__ INFO: Epoch 52 Step 300/390 lr 0.100000 loss 0.3832 (0.2578) acc@1 0.8906 (0.9093) acc@5 0.9922 (0.9980)
+[2026-02-18 14:45:37] __main__ INFO: Epoch 52 Step 390/390 lr 0.100000 loss 0.2431 (0.2617) acc@1 0.9062 (0.9078) acc@5 1.0000 (0.9980)
+[2026-02-18 14:45:37] __main__ INFO: Elapsed 51.13
+[2026-02-18 14:45:37] __main__ INFO: Val 52
+[2026-02-18 14:45:39] __main__ INFO: Epoch 52 loss 0.4809 acc@1 0.8470 acc@5 0.9951
+[2026-02-18 14:45:39] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:45:39] __main__ INFO: Train 53 20280
+[2026-02-18 14:45:52] __main__ INFO: Epoch 53 Step 100/390 lr 0.100000 loss 0.2951 (0.2362) acc@1 0.9219 (0.9175) acc@5 0.9922 (0.9985)
+[2026-02-18 14:46:05] __main__ INFO: Epoch 53 Step 200/390 lr 0.100000 loss 0.2549 (0.2406) acc@1 0.9062 (0.9155) acc@5 1.0000 (0.9985)
+[2026-02-18 14:46:19] __main__ INFO: Epoch 53 Step 300/390 lr 0.100000 loss 0.4397 (0.2456) acc@1 0.8750 (0.9140) acc@5 0.9922 (0.9984)
+[2026-02-18 14:46:31] __main__ INFO: Epoch 53 Step 390/390 lr 0.100000 loss 0.1733 (0.2530) acc@1 0.9531 (0.9116) acc@5 1.0000 (0.9982)
+[2026-02-18 14:46:31] __main__ INFO: Elapsed 51.31
+[2026-02-18 14:46:31] __main__ INFO: Val 53
+[2026-02-18 14:46:33] __main__ INFO: Epoch 53 loss 0.5324 acc@1 0.8406 acc@5 0.9925
+[2026-02-18 14:46:33] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:46:33] __main__ INFO: Train 54 20670
+[2026-02-18 14:46:46] __main__ INFO: Epoch 54 Step 100/390 lr 0.100000 loss 0.2890 (0.2304) acc@1 0.8984 (0.9193) acc@5 0.9922 (0.9984)
+[2026-02-18 14:46:59] __main__ INFO: Epoch 54 Step 200/390 lr 0.100000 loss 0.2246 (0.2358) acc@1 0.9297 (0.9169) acc@5 1.0000 (0.9983)
+[2026-02-18 14:47:13] __main__ INFO: Epoch 54 Step 300/390 lr 0.100000 loss 0.3838 (0.2437) acc@1 0.8672 (0.9138) acc@5 1.0000 (0.9983)
+[2026-02-18 14:47:24] __main__ INFO: Epoch 54 Step 390/390 lr 0.100000 loss 0.2140 (0.2509) acc@1 0.9219 (0.9115) acc@5 1.0000 (0.9981)
+[2026-02-18 14:47:24] __main__ INFO: Elapsed 51.15
+[2026-02-18 14:47:24] __main__ INFO: Val 54
+[2026-02-18 14:47:27] __main__ INFO: Epoch 54 loss 0.5099 acc@1 0.8459 acc@5 0.9928
+[2026-02-18 14:47:27] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:47:27] __main__ INFO: Train 55 21060
+[2026-02-18 14:47:40] __main__ INFO: Epoch 55 Step 100/390 lr 0.100000 loss 0.2439 (0.2486) acc@1 0.8906 (0.9133) acc@5 1.0000 (0.9985)
+[2026-02-18 14:47:53] __main__ INFO: Epoch 55 Step 200/390 lr 0.100000 loss 0.3350 (0.2570) acc@1 0.8828 (0.9105) acc@5 0.9844 (0.9981)
+[2026-02-18 14:48:06] __main__ INFO: Epoch 55 Step 300/390 lr 0.100000 loss 0.2242 (0.2527) acc@1 0.9219 (0.9113) acc@5 1.0000 (0.9982)
+[2026-02-18 14:48:18] __main__ INFO: Epoch 55 Step 390/390 lr 0.100000 loss 0.3224 (0.2524) acc@1 0.9062 (0.9112) acc@5 0.9922 (0.9983)
+[2026-02-18 14:48:18] __main__ INFO: Elapsed 51.06
+[2026-02-18 14:48:18] __main__ INFO: Val 55
+[2026-02-18 14:48:21] __main__ INFO: Epoch 55 loss 0.5819 acc@1 0.8236 acc@5 0.9899
+[2026-02-18 14:48:21] __main__ INFO: Elapsed 2.66
+[2026-02-18 14:48:21] __main__ INFO: Train 56 21450
+[2026-02-18 14:48:34] __main__ INFO: Epoch 56 Step 100/390 lr 0.100000 loss 0.1823 (0.2241) acc@1 0.9375 (0.9240) acc@5 1.0000 (0.9985)
+[2026-02-18 14:48:47] __main__ INFO: Epoch 56 Step 200/390 lr 0.100000 loss 0.1997 (0.2351) acc@1 0.9375 (0.9187) acc@5 1.0000 (0.9985)
+[2026-02-18 14:49:00] __main__ INFO: Epoch 56 Step 300/390 lr 0.100000 loss 0.2972 (0.2378) acc@1 0.9297 (0.9177) acc@5 1.0000 (0.9982)
+[2026-02-18 14:49:12] __main__ INFO: Epoch 56 Step 390/390 lr 0.100000 loss 0.2280 (0.2452) acc@1 0.9141 (0.9147) acc@5 1.0000 (0.9983)
+[2026-02-18 14:49:12] __main__ INFO: Elapsed 51.31
+[2026-02-18 14:49:12] __main__ INFO: Val 56
+[2026-02-18 14:49:15] __main__ INFO: Epoch 56 loss 0.5411 acc@1 0.8291 acc@5 0.9925
+[2026-02-18 14:49:15] __main__ INFO: Elapsed 2.64
+[2026-02-18 14:49:15] __main__ INFO: Train 57 21840
+[2026-02-18 14:49:28] __main__ INFO: Epoch 57 Step 100/390 lr 0.100000 loss 0.2129 (0.2271) acc@1 0.9219 (0.9198) acc@5 1.0000 (0.9984)
+[2026-02-18 14:49:41] __main__ INFO: Epoch 57 Step 200/390 lr 0.100000 loss 0.1056 (0.2294) acc@1 0.9609 (0.9186) acc@5 1.0000 (0.9985)
+[2026-02-18 14:49:54] __main__ INFO: Epoch 57 Step 300/390 lr 0.100000 loss 0.2348 (0.2339) acc@1 0.9219 (0.9184) acc@5 1.0000 (0.9982)
+[2026-02-18 14:50:06] __main__ INFO: Epoch 57 Step 390/390 lr 0.100000 loss 0.2145 (0.2404) acc@1 0.9297 (0.9165) acc@5 1.0000 (0.9982)
+[2026-02-18 14:50:06] __main__ INFO: Elapsed 51.34
+[2026-02-18 14:50:06] __main__ INFO: Val 57
+[2026-02-18 14:50:09] __main__ INFO: Epoch 57 loss 0.5281 acc@1 0.8394 acc@5 0.9915
+[2026-02-18 14:50:09] __main__ INFO: Elapsed 2.68
+[2026-02-18 14:50:09] __main__ INFO: Train 58 22230
+[2026-02-18 14:50:22] __main__ INFO: Epoch 58 Step 100/390 lr 0.100000 loss 0.2513 (0.2203) acc@1 0.9297 (0.9235) acc@5 1.0000 (0.9985)
+[2026-02-18 14:50:35] __main__ INFO: Epoch 58 Step 200/390 lr 0.100000 loss 0.3321 (0.2306) acc@1 0.8906 (0.9205) acc@5 0.9922 (0.9984)
+[2026-02-18 14:50:48] __main__ INFO: Epoch 58 Step 300/390 lr 0.100000 loss 0.2180 (0.2339) acc@1 0.9375 (0.9194) acc@5 1.0000 (0.9983)
+[2026-02-18 14:51:00] __main__ INFO: Epoch 58 Step 390/390 lr 0.100000 loss 0.3601 (0.2380) acc@1 0.8750 (0.9177) acc@5 1.0000 (0.9983)
+[2026-02-18 14:51:00] __main__ INFO: Elapsed 51.15
+[2026-02-18 14:51:00] __main__ INFO: Val 58
+[2026-02-18 14:51:03] __main__ INFO: Epoch 58 loss 0.4422 acc@1 0.8623 acc@5 0.9935
+[2026-02-18 14:51:03] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:51:03] __main__ INFO: Train 59 22620
+[2026-02-18 14:51:16] __main__ INFO: Epoch 59 Step 100/390 lr 0.100000 loss 0.2622 (0.2200) acc@1 0.9141 (0.9234) acc@5 0.9922 (0.9990)
+[2026-02-18 14:51:29] __main__ INFO: Epoch 59 Step 200/390 lr 0.100000 loss 0.2767 (0.2246) acc@1 0.9141 (0.9221) acc@5 1.0000 (0.9988)
+[2026-02-18 14:51:42] __main__ INFO: Epoch 59 Step 300/390 lr 0.100000 loss 0.3191 (0.2278) acc@1 0.8906 (0.9206) acc@5 1.0000 (0.9986)
+[2026-02-18 14:51:54] __main__ INFO: Epoch 59 Step 390/390 lr 0.100000 loss 0.3035 (0.2343) acc@1 0.8750 (0.9178) acc@5 1.0000 (0.9985)
+[2026-02-18 14:51:54] __main__ INFO: Elapsed 51.27
+[2026-02-18 14:51:54] __main__ INFO: Val 59
+[2026-02-18 14:51:57] __main__ INFO: Epoch 59 loss 0.5067 acc@1 0.8485 acc@5 0.9911
+[2026-02-18 14:51:57] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:51:57] __main__ INFO: Train 60 23010
+[2026-02-18 14:52:10] __main__ INFO: Epoch 60 Step 100/390 lr 0.100000 loss 0.1605 (0.2276) acc@1 0.9609 (0.9209) acc@5 1.0000 (0.9991)
+[2026-02-18 14:52:23] __main__ INFO: Epoch 60 Step 200/390 lr 0.100000 loss 0.2188 (0.2305) acc@1 0.9141 (0.9200) acc@5 1.0000 (0.9986)
+[2026-02-18 14:52:36] __main__ INFO: Epoch 60 Step 300/390 lr 0.100000 loss 0.3750 (0.2353) acc@1 0.8672 (0.9185) acc@5 1.0000 (0.9983)
+[2026-02-18 14:52:48] __main__ INFO: Epoch 60 Step 390/390 lr 0.100000 loss 0.1944 (0.2377) acc@1 0.9453 (0.9178) acc@5 1.0000 (0.9985)
+[2026-02-18 14:52:48] __main__ INFO: Elapsed 51.18
+[2026-02-18 14:52:48] __main__ INFO: Val 60
+[2026-02-18 14:52:50] __main__ INFO: Epoch 60 loss 0.4554 acc@1 0.8553 acc@5 0.9952
+[2026-02-18 14:52:50] __main__ INFO: Elapsed 2.66
+[2026-02-18 14:52:50] __main__ INFO: Train 61 23400
+[2026-02-18 14:53:04] __main__ INFO: Epoch 61 Step 100/390 lr 0.100000 loss 0.2291 (0.2118) acc@1 0.8984 (0.9248) acc@5 0.9922 (0.9985)
+[2026-02-18 14:53:17] __main__ INFO: Epoch 61 Step 200/390 lr 0.100000 loss 0.2167 (0.2217) acc@1 0.9219 (0.9215) acc@5 1.0000 (0.9985)
+[2026-02-18 14:53:30] __main__ INFO: Epoch 61 Step 300/390 lr 0.100000 loss 0.2430 (0.2295) acc@1 0.9141 (0.9188) acc@5 0.9922 (0.9986)
+[2026-02-18 14:53:42] __main__ INFO: Epoch 61 Step 390/390 lr 0.100000 loss 0.2204 (0.2331) acc@1 0.9297 (0.9182) acc@5 1.0000 (0.9986)
+[2026-02-18 14:53:42] __main__ INFO: Elapsed 51.16
+[2026-02-18 14:53:42] __main__ INFO: Val 61
+[2026-02-18 14:53:44] __main__ INFO: Epoch 61 loss 0.4382 acc@1 0.8611 acc@5 0.9944
+[2026-02-18 14:53:44] __main__ INFO: Elapsed 2.67
+[2026-02-18 14:53:44] __main__ INFO: Train 62 23790
+[2026-02-18 14:53:57] __main__ INFO: Epoch 62 Step 100/390 lr 0.100000 loss 0.2096 (0.2270) acc@1 0.9375 (0.9224) acc@5 1.0000 (0.9984)
+[2026-02-18 14:54:10] __main__ INFO: Epoch 62 Step 200/390 lr 0.100000 loss 0.2029 (0.2177) acc@1 0.8984 (0.9259) acc@5 1.0000 (0.9988)
+[2026-02-18 14:54:24] __main__ INFO: Epoch 62 Step 300/390 lr 0.100000 loss 0.3078 (0.2226) acc@1 0.9062 (0.9231) acc@5 0.9922 (0.9988)
+[2026-02-18 14:54:35] __main__ INFO: Epoch 62 Step 390/390 lr 0.100000 loss 0.2841 (0.2267) acc@1 0.8828 (0.9215) acc@5 1.0000 (0.9987)
+[2026-02-18 14:54:36] __main__ INFO: Elapsed 51.26
+[2026-02-18 14:54:36] __main__ INFO: Val 62
+[2026-02-18 14:54:38] __main__ INFO: Epoch 62 loss 0.5236 acc@1 0.8440 acc@5 0.9926
+[2026-02-18 14:54:38] __main__ INFO: Elapsed 2.66
+[2026-02-18 14:54:38] __main__ INFO: Train 63 24180
+[2026-02-18 14:54:51] __main__ INFO: Epoch 63 Step 100/390 lr 0.100000 loss 0.4063 (0.2162) acc@1 0.8516 (0.9230) acc@5 1.0000 (0.9984)
+[2026-02-18 14:55:04] __main__ INFO: Epoch 63 Step 200/390 lr 0.100000 loss 0.2025 (0.2183) acc@1 0.9062 (0.9227) acc@5 1.0000 (0.9982)
+[2026-02-18 14:55:17] __main__ INFO: Epoch 63 Step 300/390 lr 0.100000 loss 0.2786 (0.2261) acc@1 0.8984 (0.9204) acc@5 0.9922 (0.9982)
+[2026-02-18 14:55:29] __main__ INFO: Epoch 63 Step 390/390 lr 0.100000 loss 0.1309 (0.2272) acc@1 0.9375 (0.9206) acc@5 1.0000 (0.9984)
+[2026-02-18 14:55:29] __main__ INFO: Elapsed 51.07
+[2026-02-18 14:55:29] __main__ INFO: Val 63
+[2026-02-18 14:55:32] __main__ INFO: Epoch 63 loss 0.4946 acc@1 0.8521 acc@5 0.9914
+[2026-02-18 14:55:32] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:55:32] __main__ INFO: Train 64 24570
+[2026-02-18 14:55:45] __main__ INFO: Epoch 64 Step 100/390 lr 0.100000 loss 0.1917 (0.2119) acc@1 0.9141 (0.9257) acc@5 1.0000 (0.9991)
+[2026-02-18 14:55:58] __main__ INFO: Epoch 64 Step 200/390 lr 0.100000 loss 0.2227 (0.2143) acc@1 0.9375 (0.9245) acc@5 1.0000 (0.9987)
+[2026-02-18 14:56:11] __main__ INFO: Epoch 64 Step 300/390 lr 0.100000 loss 0.1858 (0.2169) acc@1 0.9375 (0.9241) acc@5 1.0000 (0.9987)
+[2026-02-18 14:56:23] __main__ INFO: Epoch 64 Step 390/390 lr 0.100000 loss 0.1856 (0.2191) acc@1 0.9375 (0.9235) acc@5 1.0000 (0.9987)
+[2026-02-18 14:56:23] __main__ INFO: Elapsed 51.00
+[2026-02-18 14:56:23] __main__ INFO: Val 64
+[2026-02-18 14:56:26] __main__ INFO: Epoch 64 loss 0.4355 acc@1 0.8665 acc@5 0.9942
+[2026-02-18 14:56:26] __main__ INFO: Elapsed 2.66
+[2026-02-18 14:56:26] __main__ INFO: Train 65 24960
+[2026-02-18 14:56:39] __main__ INFO: Epoch 65 Step 100/390 lr 0.100000 loss 0.2601 (0.2012) acc@1 0.9062 (0.9299) acc@5 1.0000 (0.9991)
+[2026-02-18 14:56:52] __main__ INFO: Epoch 65 Step 200/390 lr 0.100000 loss 0.1659 (0.2105) acc@1 0.9375 (0.9266) acc@5 1.0000 (0.9989)
+[2026-02-18 14:57:05] __main__ INFO: Epoch 65 Step 300/390 lr 0.100000 loss 0.3054 (0.2202) acc@1 0.9062 (0.9230) acc@5 1.0000 (0.9989)
+[2026-02-18 14:57:17] __main__ INFO: Epoch 65 Step 390/390 lr 0.100000 loss 0.1844 (0.2226) acc@1 0.9297 (0.9223) acc@5 1.0000 (0.9988)
+[2026-02-18 14:57:17] __main__ INFO: Elapsed 51.12
+[2026-02-18 14:57:17] __main__ INFO: Val 65
+[2026-02-18 14:57:19] __main__ INFO: Epoch 65 loss 0.4443 acc@1 0.8651 acc@5 0.9941
+[2026-02-18 14:57:19] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:57:19] __main__ INFO: Train 66 25350
+[2026-02-18 14:57:32] __main__ INFO: Epoch 66 Step 100/390 lr 0.100000 loss 0.1819 (0.1996) acc@1 0.9453 (0.9263) acc@5 1.0000 (0.9989)
+[2026-02-18 14:57:45] __main__ INFO: Epoch 66 Step 200/390 lr 0.100000 loss 0.0909 (0.2038) acc@1 0.9688 (0.9283) acc@5 1.0000 (0.9988)
+[2026-02-18 14:57:59] __main__ INFO: Epoch 66 Step 300/390 lr 0.100000 loss 0.2771 (0.2106) acc@1 0.9062 (0.9263) acc@5 1.0000 (0.9987)
+[2026-02-18 14:58:10] __main__ INFO: Epoch 66 Step 390/390 lr 0.100000 loss 0.2450 (0.2165) acc@1 0.9297 (0.9241) acc@5 1.0000 (0.9986)
+[2026-02-18 14:58:10] __main__ INFO: Elapsed 51.03
+[2026-02-18 14:58:10] __main__ INFO: Val 66
+[2026-02-18 14:58:13] __main__ INFO: Epoch 66 loss 0.5992 acc@1 0.8328 acc@5 0.9877
+[2026-02-18 14:58:13] __main__ INFO: Elapsed 2.66
+[2026-02-18 14:58:13] __main__ INFO: Train 67 25740
+[2026-02-18 14:58:26] __main__ INFO: Epoch 67 Step 100/390 lr 0.100000 loss 0.2047 (0.2090) acc@1 0.9375 (0.9265) acc@5 1.0000 (0.9990)
+[2026-02-18 14:58:39] __main__ INFO: Epoch 67 Step 200/390 lr 0.100000 loss 0.2597 (0.2173) acc@1 0.9219 (0.9234) acc@5 0.9922 (0.9986)
+[2026-02-18 14:58:52] __main__ INFO: Epoch 67 Step 300/390 lr 0.100000 loss 0.2101 (0.2172) acc@1 0.9297 (0.9235) acc@5 1.0000 (0.9986)
+[2026-02-18 14:59:04] __main__ INFO: Epoch 67 Step 390/390 lr 0.100000 loss 0.1632 (0.2194) acc@1 0.9453 (0.9225) acc@5 1.0000 (0.9986)
+[2026-02-18 14:59:04] __main__ INFO: Elapsed 51.19
+[2026-02-18 14:59:04] __main__ INFO: Val 67
+[2026-02-18 14:59:07] __main__ INFO: Epoch 67 loss 0.4891 acc@1 0.8493 acc@5 0.9944
+[2026-02-18 14:59:07] __main__ INFO: Elapsed 2.65
+[2026-02-18 14:59:07] __main__ INFO: Train 68 26130
+[2026-02-18 14:59:20] __main__ INFO: Epoch 68 Step 100/390 lr 0.100000 loss 0.1659 (0.2013) acc@1 0.9453 (0.9305) acc@5 1.0000 (0.9991)
+[2026-02-18 14:59:33] __main__ INFO: Epoch 68 Step 200/390 lr 0.100000 loss 0.1326 (0.2084) acc@1 0.9375 (0.9266) acc@5 1.0000 (0.9990)
+[2026-02-18 14:59:46] __main__ INFO: Epoch 68 Step 300/390 lr 0.100000 loss 0.0991 (0.2115) acc@1 0.9609 (0.9260) acc@5 1.0000 (0.9988)
+[2026-02-18 14:59:58] __main__ INFO: Epoch 68 Step 390/390 lr 0.100000 loss 0.2887 (0.2173) acc@1 0.9219 (0.9243) acc@5 1.0000 (0.9987)
+[2026-02-18 14:59:58] __main__ INFO: Elapsed 51.16
+[2026-02-18 14:59:58] __main__ INFO: Val 68
+[2026-02-18 15:00:01] __main__ INFO: Epoch 68 loss 0.4696 acc@1 0.8563 acc@5 0.9928
+[2026-02-18 15:00:01] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:00:01] __main__ INFO: Train 69 26520
+[2026-02-18 15:00:14] __main__ INFO: Epoch 69 Step 100/390 lr 0.100000 loss 0.1692 (0.2021) acc@1 0.9375 (0.9298) acc@5 1.0000 (0.9986)
+[2026-02-18 15:00:27] __main__ INFO: Epoch 69 Step 200/390 lr 0.100000 loss 0.3072 (0.2004) acc@1 0.8984 (0.9303) acc@5 0.9922 (0.9984)
+[2026-02-18 15:00:40] __main__ INFO: Epoch 69 Step 300/390 lr 0.100000 loss 0.2158 (0.2038) acc@1 0.9219 (0.9287) acc@5 1.0000 (0.9986)
+[2026-02-18 15:00:52] __main__ INFO: Epoch 69 Step 390/390 lr 0.100000 loss 0.1894 (0.2118) acc@1 0.9453 (0.9255) acc@5 0.9922 (0.9985)
+[2026-02-18 15:00:52] __main__ INFO: Elapsed 50.94
+[2026-02-18 15:00:52] __main__ INFO: Val 69
+[2026-02-18 15:00:54] __main__ INFO: Epoch 69 loss 0.4318 acc@1 0.8680 acc@5 0.9934
+[2026-02-18 15:00:54] __main__ INFO: Elapsed 2.63
+[2026-02-18 15:00:54] __main__ INFO: Train 70 26910
+[2026-02-18 15:01:07] __main__ INFO: Epoch 70 Step 100/390 lr 0.100000 loss 0.1622 (0.1924) acc@1 0.9375 (0.9320) acc@5 1.0000 (0.9993)
+[2026-02-18 15:01:20] __main__ INFO: Epoch 70 Step 200/390 lr 0.100000 loss 0.3472 (0.1976) acc@1 0.8828 (0.9286) acc@5 1.0000 (0.9991)
+[2026-02-18 15:01:34] __main__ INFO: Epoch 70 Step 300/390 lr 0.100000 loss 0.2487 (0.2063) acc@1 0.9297 (0.9264) acc@5 1.0000 (0.9990)
+[2026-02-18 15:01:45] __main__ INFO: Epoch 70 Step 390/390 lr 0.100000 loss 0.1716 (0.2092) acc@1 0.9375 (0.9265) acc@5 1.0000 (0.9990)
+[2026-02-18 15:01:46] __main__ INFO: Elapsed 51.23
+[2026-02-18 15:01:46] __main__ INFO: Val 70
+[2026-02-18 15:01:48] __main__ INFO: Epoch 70 loss 0.4073 acc@1 0.8731 acc@5 0.9957
+[2026-02-18 15:01:48] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:01:48] __main__ INFO: Train 71 27300
+[2026-02-18 15:02:01] __main__ INFO: Epoch 71 Step 100/390 lr 0.100000 loss 0.2532 (0.1897) acc@1 0.9297 (0.9335) acc@5 1.0000 (0.9992)
+[2026-02-18 15:02:14] __main__ INFO: Epoch 71 Step 200/390 lr 0.100000 loss 0.1912 (0.1955) acc@1 0.9531 (0.9324) acc@5 1.0000 (0.9989)
+[2026-02-18 15:02:27] __main__ INFO: Epoch 71 Step 300/390 lr 0.100000 loss 0.2211 (0.1977) acc@1 0.9141 (0.9315) acc@5 0.9922 (0.9989)
+[2026-02-18 15:02:39] __main__ INFO: Epoch 71 Step 390/390 lr 0.100000 loss 0.2108 (0.2055) acc@1 0.9375 (0.9282) acc@5 1.0000 (0.9989)
+[2026-02-18 15:02:39] __main__ INFO: Elapsed 51.11
+[2026-02-18 15:02:39] __main__ INFO: Val 71
+[2026-02-18 15:02:42] __main__ INFO: Epoch 71 loss 0.4747 acc@1 0.8534 acc@5 0.9948
+[2026-02-18 15:02:42] __main__ INFO: Elapsed 2.68
+[2026-02-18 15:02:42] __main__ INFO: Train 72 27690
+[2026-02-18 15:02:55] __main__ INFO: Epoch 72 Step 100/390 lr 0.100000 loss 0.1213 (0.1900) acc@1 0.9453 (0.9366) acc@5 1.0000 (0.9988)
+[2026-02-18 15:03:08] __main__ INFO: Epoch 72 Step 200/390 lr 0.100000 loss 0.2737 (0.2020) acc@1 0.9297 (0.9317) acc@5 1.0000 (0.9987)
+[2026-02-18 15:03:21] __main__ INFO: Epoch 72 Step 300/390 lr 0.100000 loss 0.1370 (0.2075) acc@1 0.9688 (0.9284) acc@5 1.0000 (0.9988)
+[2026-02-18 15:03:33] __main__ INFO: Epoch 72 Step 390/390 lr 0.100000 loss 0.2009 (0.2073) acc@1 0.9062 (0.9282) acc@5 1.0000 (0.9986)
+[2026-02-18 15:03:33] __main__ INFO: Elapsed 51.21
+[2026-02-18 15:03:33] __main__ INFO: Val 72
+[2026-02-18 15:03:36] __main__ INFO: Epoch 72 loss 0.5367 acc@1 0.8471 acc@5 0.9891
+[2026-02-18 15:03:36] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:03:36] __main__ INFO: Train 73 28080
+[2026-02-18 15:03:49] __main__ INFO: Epoch 73 Step 100/390 lr 0.100000 loss 0.1861 (0.1952) acc@1 0.9375 (0.9308) acc@5 1.0000 (0.9988)
+[2026-02-18 15:04:02] __main__ INFO: Epoch 73 Step 200/390 lr 0.100000 loss 0.1275 (0.1997) acc@1 0.9531 (0.9289) acc@5 1.0000 (0.9990)
+[2026-02-18 15:04:15] __main__ INFO: Epoch 73 Step 300/390 lr 0.100000 loss 0.1482 (0.2073) acc@1 0.9688 (0.9265) acc@5 0.9922 (0.9991)
+[2026-02-18 15:04:27] __main__ INFO: Epoch 73 Step 390/390 lr 0.100000 loss 0.4331 (0.2096) acc@1 0.8828 (0.9259) acc@5 0.9922 (0.9989)
+[2026-02-18 15:04:27] __main__ INFO: Elapsed 51.23
+[2026-02-18 15:04:27] __main__ INFO: Val 73
+[2026-02-18 15:04:30] __main__ INFO: Epoch 73 loss 0.7314 acc@1 0.7987 acc@5 0.9919
+[2026-02-18 15:04:30] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:04:30] __main__ INFO: Train 74 28470
+[2026-02-18 15:04:43] __main__ INFO: Epoch 74 Step 100/390 lr 0.100000 loss 0.1315 (0.1847) acc@1 0.9609 (0.9346) acc@5 0.9922 (0.9988)
+[2026-02-18 15:04:56] __main__ INFO: Epoch 74 Step 200/390 lr 0.100000 loss 0.4050 (0.1951) acc@1 0.8750 (0.9314) acc@5 1.0000 (0.9988)
+[2026-02-18 15:05:09] __main__ INFO: Epoch 74 Step 300/390 lr 0.100000 loss 0.2924 (0.1985) acc@1 0.9219 (0.9305) acc@5 0.9922 (0.9988)
+[2026-02-18 15:05:21] __main__ INFO: Epoch 74 Step 390/390 lr 0.100000 loss 0.2920 (0.2032) acc@1 0.8828 (0.9292) acc@5 1.0000 (0.9988)
+[2026-02-18 15:05:21] __main__ INFO: Elapsed 51.02
+[2026-02-18 15:05:21] __main__ INFO: Val 74
+[2026-02-18 15:05:23] __main__ INFO: Epoch 74 loss 0.4548 acc@1 0.8574 acc@5 0.9936
+[2026-02-18 15:05:23] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:05:23] __main__ INFO: Train 75 28860
+[2026-02-18 15:05:37] __main__ INFO: Epoch 75 Step 100/390 lr 0.100000 loss 0.1559 (0.1782) acc@1 0.9609 (0.9389) acc@5 1.0000 (0.9991)
+[2026-02-18 15:05:50] __main__ INFO: Epoch 75 Step 200/390 lr 0.100000 loss 0.2100 (0.1930) acc@1 0.9453 (0.9329) acc@5 1.0000 (0.9989)
+[2026-02-18 15:06:03] __main__ INFO: Epoch 75 Step 300/390 lr 0.100000 loss 0.2461 (0.1967) acc@1 0.9219 (0.9316) acc@5 1.0000 (0.9988)
+[2026-02-18 15:06:15] __main__ INFO: Epoch 75 Step 390/390 lr 0.100000 loss 0.1892 (0.2045) acc@1 0.9453 (0.9285) acc@5 1.0000 (0.9987)
+[2026-02-18 15:06:15] __main__ INFO: Elapsed 51.23
+[2026-02-18 15:06:15] __main__ INFO: Val 75
+[2026-02-18 15:06:17] __main__ INFO: Epoch 75 loss 0.5061 acc@1 0.8438 acc@5 0.9934
+[2026-02-18 15:06:17] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:06:17] __main__ INFO: Train 76 29250
+[2026-02-18 15:06:30] __main__ INFO: Epoch 76 Step 100/390 lr 0.100000 loss 0.2801 (0.1784) acc@1 0.9141 (0.9374) acc@5 1.0000 (0.9993)
+[2026-02-18 15:06:43] __main__ INFO: Epoch 76 Step 200/390 lr 0.100000 loss 0.1869 (0.1918) acc@1 0.9219 (0.9335) acc@5 1.0000 (0.9989)
+[2026-02-18 15:06:56] __main__ INFO: Epoch 76 Step 300/390 lr 0.100000 loss 0.2741 (0.1956) acc@1 0.8984 (0.9315) acc@5 0.9922 (0.9989)
+[2026-02-18 15:07:08] __main__ INFO: Epoch 76 Step 390/390 lr 0.100000 loss 0.2626 (0.1992) acc@1 0.9062 (0.9301) acc@5 0.9922 (0.9989)
+[2026-02-18 15:07:08] __main__ INFO: Elapsed 50.96
+[2026-02-18 15:07:08] __main__ INFO: Val 76
+[2026-02-18 15:07:11] __main__ INFO: Epoch 76 loss 0.4341 acc@1 0.8743 acc@5 0.9950
+[2026-02-18 15:07:11] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:07:11] __main__ INFO: Train 77 29640
+[2026-02-18 15:07:24] __main__ INFO: Epoch 77 Step 100/390 lr 0.100000 loss 0.1253 (0.1795) acc@1 0.9609 (0.9370) acc@5 1.0000 (0.9991)
+[2026-02-18 15:07:37] __main__ INFO: Epoch 77 Step 200/390 lr 0.100000 loss 0.2589 (0.1837) acc@1 0.9062 (0.9363) acc@5 0.9922 (0.9989)
+[2026-02-18 15:07:50] __main__ INFO: Epoch 77 Step 300/390 lr 0.100000 loss 0.1032 (0.1951) acc@1 0.9609 (0.9317) acc@5 1.0000 (0.9990)
+[2026-02-18 15:08:02] __main__ INFO: Epoch 77 Step 390/390 lr 0.100000 loss 0.1908 (0.1965) acc@1 0.9219 (0.9312) acc@5 1.0000 (0.9991)
+[2026-02-18 15:08:02] __main__ INFO: Elapsed 51.16
+[2026-02-18 15:08:02] __main__ INFO: Val 77
+[2026-02-18 15:08:05] __main__ INFO: Epoch 77 loss 0.5105 acc@1 0.8536 acc@5 0.9925
+[2026-02-18 15:08:05] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:08:05] __main__ INFO: Train 78 30030
+[2026-02-18 15:08:18] __main__ INFO: Epoch 78 Step 100/390 lr 0.100000 loss 0.1853 (0.1814) acc@1 0.9453 (0.9358) acc@5 1.0000 (0.9990)
+[2026-02-18 15:08:31] __main__ INFO: Epoch 78 Step 200/390 lr 0.100000 loss 0.3149 (0.1886) acc@1 0.9219 (0.9334) acc@5 1.0000 (0.9990)
+[2026-02-18 15:08:44] __main__ INFO: Epoch 78 Step 300/390 lr 0.100000 loss 0.1477 (0.1944) acc@1 0.9297 (0.9314) acc@5 1.0000 (0.9989)
+[2026-02-18 15:08:56] __main__ INFO: Epoch 78 Step 390/390 lr 0.100000 loss 0.2002 (0.1981) acc@1 0.9297 (0.9299) acc@5 1.0000 (0.9988)
+[2026-02-18 15:08:56] __main__ INFO: Elapsed 50.92
+[2026-02-18 15:08:56] __main__ INFO: Val 78
+[2026-02-18 15:08:58] __main__ INFO: Epoch 78 loss 0.4223 acc@1 0.8719 acc@5 0.9953
+[2026-02-18 15:08:58] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:08:58] __main__ INFO: Train 79 30420
+[2026-02-18 15:09:11] __main__ INFO: Epoch 79 Step 100/390 lr 0.100000 loss 0.1169 (0.1826) acc@1 0.9766 (0.9355) acc@5 1.0000 (0.9991)
+[2026-02-18 15:09:24] __main__ INFO: Epoch 79 Step 200/390 lr 0.100000 loss 0.2126 (0.1840) acc@1 0.9375 (0.9364) acc@5 0.9922 (0.9990)
+[2026-02-18 15:09:38] __main__ INFO: Epoch 79 Step 300/390 lr 0.100000 loss 0.2069 (0.1897) acc@1 0.9219 (0.9333) acc@5 1.0000 (0.9991)
+[2026-02-18 15:09:49] __main__ INFO: Epoch 79 Step 390/390 lr 0.100000 loss 0.1278 (0.1922) acc@1 0.9609 (0.9324) acc@5 1.0000 (0.9989)
+[2026-02-18 15:09:49] __main__ INFO: Elapsed 51.07
+[2026-02-18 15:09:49] __main__ INFO: Val 79
+[2026-02-18 15:09:52] __main__ INFO: Epoch 79 loss 0.4307 acc@1 0.8718 acc@5 0.9911
+[2026-02-18 15:09:52] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:09:52] __main__ INFO: Train 80 30810
+[2026-02-18 15:10:05] __main__ INFO: Epoch 80 Step 100/390 lr 0.100000 loss 0.2222 (0.1666) acc@1 0.9062 (0.9411) acc@5 1.0000 (0.9997)
+[2026-02-18 15:10:18] __main__ INFO: Epoch 80 Step 200/390 lr 0.100000 loss 0.1786 (0.1841) acc@1 0.9219 (0.9350) acc@5 1.0000 (0.9992)
+[2026-02-18 15:10:31] __main__ INFO: Epoch 80 Step 300/390 lr 0.100000 loss 0.3097 (0.1882) acc@1 0.8672 (0.9331) acc@5 1.0000 (0.9992)
+[2026-02-18 15:10:43] __main__ INFO: Epoch 80 Step 390/390 lr 0.100000 loss 0.1741 (0.1902) acc@1 0.9531 (0.9327) acc@5 1.0000 (0.9992)
+[2026-02-18 15:10:43] __main__ INFO: Elapsed 51.03
+[2026-02-18 15:10:43] __main__ INFO: Val 80
+[2026-02-18 15:10:46] __main__ INFO: Epoch 80 loss 0.3970 acc@1 0.8788 acc@5 0.9965
+[2026-02-18 15:10:46] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:10:46] __main__ INFO: Train 81 31200
+[2026-02-18 15:10:59] __main__ INFO: Epoch 81 Step 100/390 lr 0.010000 loss 0.1044 (0.1323) acc@1 0.9531 (0.9534) acc@5 1.0000 (0.9998)
+[2026-02-18 15:11:12] __main__ INFO: Epoch 81 Step 200/390 lr 0.010000 loss 0.0590 (0.1160) acc@1 0.9766 (0.9603) acc@5 1.0000 (0.9998)
+[2026-02-18 15:11:25] __main__ INFO: Epoch 81 Step 300/390 lr 0.010000 loss 0.1848 (0.1075) acc@1 0.9609 (0.9634) acc@5 0.9922 (0.9998)
+[2026-02-18 15:11:37] __main__ INFO: Epoch 81 Step 390/390 lr 0.010000 loss 0.1033 (0.1046) acc@1 0.9688 (0.9645) acc@5 1.0000 (0.9997)
+[2026-02-18 15:11:37] __main__ INFO: Elapsed 51.00
+[2026-02-18 15:11:37] __main__ INFO: Val 81
+[2026-02-18 15:11:39] __main__ INFO: Epoch 81 loss 0.2938 acc@1 0.9080 acc@5 0.9972
+[2026-02-18 15:11:39] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:11:39] __main__ INFO: Train 82 31590
+[2026-02-18 15:11:53] __main__ INFO: Epoch 82 Step 100/390 lr 0.010000 loss 0.0729 (0.0760) acc@1 0.9844 (0.9750) acc@5 1.0000 (0.9997)
+[2026-02-18 15:12:06] __main__ INFO: Epoch 82 Step 200/390 lr 0.010000 loss 0.0628 (0.0738) acc@1 0.9844 (0.9757) acc@5 1.0000 (0.9998)
+[2026-02-18 15:12:19] __main__ INFO: Epoch 82 Step 300/390 lr 0.010000 loss 0.0521 (0.0720) acc@1 0.9844 (0.9763) acc@5 1.0000 (0.9998)
+[2026-02-18 15:12:30] __main__ INFO: Epoch 82 Step 390/390 lr 0.010000 loss 0.1305 (0.0711) acc@1 0.9453 (0.9768) acc@5 1.0000 (0.9999)
+[2026-02-18 15:12:30] __main__ INFO: Elapsed 50.99
+[2026-02-18 15:12:30] __main__ INFO: Val 82
+[2026-02-18 15:12:33] __main__ INFO: Epoch 82 loss 0.2964 acc@1 0.9127 acc@5 0.9973
+[2026-02-18 15:12:33] __main__ INFO: Elapsed 2.68
+[2026-02-18 15:12:33] __main__ INFO: Train 83 31980
+[2026-02-18 15:12:46] __main__ INFO: Epoch 83 Step 100/390 lr 0.010000 loss 0.0516 (0.0609) acc@1 0.9844 (0.9805) acc@5 1.0000 (1.0000)
+[2026-02-18 15:12:59] __main__ INFO: Epoch 83 Step 200/390 lr 0.010000 loss 0.0284 (0.0586) acc@1 0.9922 (0.9816) acc@5 1.0000 (1.0000)
+[2026-02-18 15:13:12] __main__ INFO: Epoch 83 Step 300/390 lr 0.010000 loss 0.0306 (0.0593) acc@1 0.9844 (0.9815) acc@5 1.0000 (0.9999)
+[2026-02-18 15:13:24] __main__ INFO: Epoch 83 Step 390/390 lr 0.010000 loss 0.0914 (0.0595) acc@1 0.9609 (0.9813) acc@5 1.0000 (0.9998)
+[2026-02-18 15:13:24] __main__ INFO: Elapsed 51.17
+[2026-02-18 15:13:24] __main__ INFO: Val 83
+[2026-02-18 15:13:27] __main__ INFO: Epoch 83 loss 0.3025 acc@1 0.9118 acc@5 0.9976
+[2026-02-18 15:13:27] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:13:27] __main__ INFO: Train 84 32370
+[2026-02-18 15:13:40] __main__ INFO: Epoch 84 Step 100/390 lr 0.010000 loss 0.0452 (0.0538) acc@1 0.9688 (0.9822) acc@5 1.0000 (0.9999)
+[2026-02-18 15:13:53] __main__ INFO: Epoch 84 Step 200/390 lr 0.010000 loss 0.0311 (0.0533) acc@1 1.0000 (0.9829) acc@5 1.0000 (0.9999)
+[2026-02-18 15:14:06] __main__ INFO: Epoch 84 Step 300/390 lr 0.010000 loss 0.0216 (0.0532) acc@1 1.0000 (0.9828) acc@5 1.0000 (0.9999)
+[2026-02-18 15:14:18] __main__ INFO: Epoch 84 Step 390/390 lr 0.010000 loss 0.0579 (0.0517) acc@1 0.9766 (0.9831) acc@5 1.0000 (0.9999)
+[2026-02-18 15:14:18] __main__ INFO: Elapsed 51.00
+[2026-02-18 15:14:18] __main__ INFO: Val 84
+[2026-02-18 15:14:21] __main__ INFO: Epoch 84 loss 0.3087 acc@1 0.9127 acc@5 0.9974
+[2026-02-18 15:14:21] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:14:21] __main__ INFO: Train 85 32760
+[2026-02-18 15:14:34] __main__ INFO: Epoch 85 Step 100/390 lr 0.010000 loss 0.0430 (0.0449) acc@1 0.9766 (0.9855) acc@5 1.0000 (1.0000)
+[2026-02-18 15:14:47] __main__ INFO: Epoch 85 Step 200/390 lr 0.010000 loss 0.0463 (0.0464) acc@1 0.9844 (0.9852) acc@5 1.0000 (0.9999)
+[2026-02-18 15:15:00] __main__ INFO: Epoch 85 Step 300/390 lr 0.010000 loss 0.0425 (0.0465) acc@1 0.9766 (0.9848) acc@5 1.0000 (0.9999)
+[2026-02-18 15:15:12] __main__ INFO: Epoch 85 Step 390/390 lr 0.010000 loss 0.0213 (0.0451) acc@1 1.0000 (0.9854) acc@5 1.0000 (0.9999)
+[2026-02-18 15:15:12] __main__ INFO: Elapsed 51.10
+[2026-02-18 15:15:12] __main__ INFO: Val 85
+[2026-02-18 15:15:14] __main__ INFO: Epoch 85 loss 0.3123 acc@1 0.9136 acc@5 0.9975
+[2026-02-18 15:15:14] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:15:14] __main__ INFO: Train 86 33150
+[2026-02-18 15:15:28] __main__ INFO: Epoch 86 Step 100/390 lr 0.010000 loss 0.0170 (0.0401) acc@1 0.9922 (0.9870) acc@5 1.0000 (0.9999)
+[2026-02-18 15:15:40] __main__ INFO: Epoch 86 Step 200/390 lr 0.010000 loss 0.0665 (0.0399) acc@1 0.9844 (0.9873) acc@5 1.0000 (1.0000)
+[2026-02-18 15:15:54] __main__ INFO: Epoch 86 Step 300/390 lr 0.010000 loss 0.0398 (0.0412) acc@1 0.9844 (0.9868) acc@5 1.0000 (1.0000)
+[2026-02-18 15:16:05] __main__ INFO: Epoch 86 Step 390/390 lr 0.010000 loss 0.0359 (0.0417) acc@1 0.9922 (0.9866) acc@5 1.0000 (1.0000)
+[2026-02-18 15:16:06] __main__ INFO: Elapsed 51.12
+[2026-02-18 15:16:06] __main__ INFO: Val 86
+[2026-02-18 15:16:08] __main__ INFO: Epoch 86 loss 0.3214 acc@1 0.9136 acc@5 0.9973
+[2026-02-18 15:16:08] __main__ INFO: Elapsed 2.69
+[2026-02-18 15:16:08] __main__ INFO: Train 87 33540
+[2026-02-18 15:16:21] __main__ INFO: Epoch 87 Step 100/390 lr 0.010000 loss 0.0197 (0.0348) acc@1 1.0000 (0.9891) acc@5 1.0000 (1.0000)
+[2026-02-18 15:16:34] __main__ INFO: Epoch 87 Step 200/390 lr 0.010000 loss 0.0699 (0.0339) acc@1 0.9688 (0.9900) acc@5 1.0000 (1.0000)
+[2026-02-18 15:16:47] __main__ INFO: Epoch 87 Step 300/390 lr 0.010000 loss 0.0176 (0.0346) acc@1 1.0000 (0.9898) acc@5 1.0000 (1.0000)
+[2026-02-18 15:16:59] __main__ INFO: Epoch 87 Step 390/390 lr 0.010000 loss 0.0337 (0.0357) acc@1 0.9844 (0.9893) acc@5 1.0000 (1.0000)
+[2026-02-18 15:16:59] __main__ INFO: Elapsed 50.92
+[2026-02-18 15:16:59] __main__ INFO: Val 87
+[2026-02-18 15:17:02] __main__ INFO: Epoch 87 loss 0.3277 acc@1 0.9138 acc@5 0.9972
+[2026-02-18 15:17:02] __main__ INFO: Elapsed 2.62
+[2026-02-18 15:17:02] __main__ INFO: Train 88 33930
+[2026-02-18 15:17:15] __main__ INFO: Epoch 88 Step 100/390 lr 0.010000 loss 0.0290 (0.0358) acc@1 0.9844 (0.9888) acc@5 1.0000 (0.9999)
+[2026-02-18 15:17:28] __main__ INFO: Epoch 88 Step 200/390 lr 0.010000 loss 0.0417 (0.0353) acc@1 0.9922 (0.9892) acc@5 1.0000 (0.9999)
+[2026-02-18 15:17:41] __main__ INFO: Epoch 88 Step 300/390 lr 0.010000 loss 0.0205 (0.0354) acc@1 1.0000 (0.9889) acc@5 1.0000 (0.9999)
+[2026-02-18 15:17:53] __main__ INFO: Epoch 88 Step 390/390 lr 0.010000 loss 0.0302 (0.0347) acc@1 0.9922 (0.9891) acc@5 1.0000 (1.0000)
+[2026-02-18 15:17:53] __main__ INFO: Elapsed 51.26
+[2026-02-18 15:17:53] __main__ INFO: Val 88
+[2026-02-18 15:17:56] __main__ INFO: Epoch 88 loss 0.3258 acc@1 0.9156 acc@5 0.9967
+[2026-02-18 15:17:56] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:17:56] __main__ INFO: Train 89 34320
+[2026-02-18 15:18:09] __main__ INFO: Epoch 89 Step 100/390 lr 0.010000 loss 0.0128 (0.0291) acc@1 1.0000 (0.9912) acc@5 1.0000 (0.9999)
+[2026-02-18 15:18:22] __main__ INFO: Epoch 89 Step 200/390 lr 0.010000 loss 0.0353 (0.0304) acc@1 0.9922 (0.9905) acc@5 1.0000 (0.9999)
+[2026-02-18 15:18:35] __main__ INFO: Epoch 89 Step 300/390 lr 0.010000 loss 0.0058 (0.0305) acc@1 1.0000 (0.9907) acc@5 1.0000 (0.9999)
+[2026-02-18 15:18:47] __main__ INFO: Epoch 89 Step 390/390 lr 0.010000 loss 0.0137 (0.0304) acc@1 1.0000 (0.9904) acc@5 1.0000 (1.0000)
+[2026-02-18 15:18:47] __main__ INFO: Elapsed 50.87
+[2026-02-18 15:18:47] __main__ INFO: Val 89
+[2026-02-18 15:18:49] __main__ INFO: Epoch 89 loss 0.3377 acc@1 0.9146 acc@5 0.9970
+[2026-02-18 15:18:49] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:18:49] __main__ INFO: Train 90 34710
+[2026-02-18 15:19:02] __main__ INFO: Epoch 90 Step 100/390 lr 0.010000 loss 0.0207 (0.0280) acc@1 0.9922 (0.9907) acc@5 1.0000 (0.9999)
+[2026-02-18 15:19:15] __main__ INFO: Epoch 90 Step 200/390 lr 0.010000 loss 0.0272 (0.0287) acc@1 0.9844 (0.9906) acc@5 1.0000 (0.9999)
+[2026-02-18 15:19:28] __main__ INFO: Epoch 90 Step 300/390 lr 0.010000 loss 0.0208 (0.0283) acc@1 0.9922 (0.9910) acc@5 1.0000 (0.9999)
+[2026-02-18 15:19:40] __main__ INFO: Epoch 90 Step 390/390 lr 0.010000 loss 0.0105 (0.0286) acc@1 1.0000 (0.9910) acc@5 1.0000 (0.9999)
+[2026-02-18 15:19:40] __main__ INFO: Elapsed 50.94
+[2026-02-18 15:19:40] __main__ INFO: Val 90
+[2026-02-18 15:19:43] __main__ INFO: Epoch 90 loss 0.3421 acc@1 0.9124 acc@5 0.9969
+[2026-02-18 15:19:43] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:19:43] __main__ INFO: Train 91 35100
+[2026-02-18 15:19:56] __main__ INFO: Epoch 91 Step 100/390 lr 0.010000 loss 0.0200 (0.0257) acc@1 1.0000 (0.9930) acc@5 1.0000 (1.0000)
+[2026-02-18 15:20:09] __main__ INFO: Epoch 91 Step 200/390 lr 0.010000 loss 0.0115 (0.0259) acc@1 1.0000 (0.9927) acc@5 1.0000 (1.0000)
+[2026-02-18 15:20:22] __main__ INFO: Epoch 91 Step 300/390 lr 0.010000 loss 0.0203 (0.0262) acc@1 0.9922 (0.9922) acc@5 1.0000 (1.0000)
+[2026-02-18 15:20:34] __main__ INFO: Epoch 91 Step 390/390 lr 0.010000 loss 0.0330 (0.0267) acc@1 0.9922 (0.9920) acc@5 1.0000 (1.0000)
+[2026-02-18 15:20:34] __main__ INFO: Elapsed 51.03
+[2026-02-18 15:20:34] __main__ INFO: Val 91
+[2026-02-18 15:20:37] __main__ INFO: Epoch 91 loss 0.3571 acc@1 0.9127 acc@5 0.9973
+[2026-02-18 15:20:37] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:20:37] __main__ INFO: Train 92 35490
+[2026-02-18 15:20:50] __main__ INFO: Epoch 92 Step 100/390 lr 0.010000 loss 0.0093 (0.0234) acc@1 1.0000 (0.9929) acc@5 1.0000 (1.0000)
+[2026-02-18 15:21:03] __main__ INFO: Epoch 92 Step 200/390 lr 0.010000 loss 0.0098 (0.0245) acc@1 1.0000 (0.9926) acc@5 1.0000 (1.0000)
+[2026-02-18 15:21:16] __main__ INFO: Epoch 92 Step 300/390 lr 0.010000 loss 0.0342 (0.0255) acc@1 0.9844 (0.9922) acc@5 1.0000 (0.9999)
+[2026-02-18 15:21:28] __main__ INFO: Epoch 92 Step 390/390 lr 0.010000 loss 0.0184 (0.0259) acc@1 0.9922 (0.9922) acc@5 1.0000 (1.0000)
+[2026-02-18 15:21:28] __main__ INFO: Elapsed 51.07
+[2026-02-18 15:21:28] __main__ INFO: Val 92
+[2026-02-18 15:21:30] __main__ INFO: Epoch 92 loss 0.3539 acc@1 0.9119 acc@5 0.9969
+[2026-02-18 15:21:30] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:21:30] __main__ INFO: Train 93 35880
+[2026-02-18 15:21:43] __main__ INFO: Epoch 93 Step 100/390 lr 0.010000 loss 0.0428 (0.0249) acc@1 0.9844 (0.9923) acc@5 1.0000 (0.9998)
+[2026-02-18 15:21:56] __main__ INFO: Epoch 93 Step 200/390 lr 0.010000 loss 0.0143 (0.0246) acc@1 1.0000 (0.9925) acc@5 1.0000 (0.9998)
+[2026-02-18 15:22:10] __main__ INFO: Epoch 93 Step 300/390 lr 0.010000 loss 0.0199 (0.0244) acc@1 0.9844 (0.9922) acc@5 1.0000 (0.9999)
+[2026-02-18 15:22:21] __main__ INFO: Epoch 93 Step 390/390 lr 0.010000 loss 0.0397 (0.0249) acc@1 0.9844 (0.9921) acc@5 1.0000 (0.9999)
+[2026-02-18 15:22:21] __main__ INFO: Elapsed 51.13
+[2026-02-18 15:22:21] __main__ INFO: Val 93
+[2026-02-18 15:22:24] __main__ INFO: Epoch 93 loss 0.3583 acc@1 0.9128 acc@5 0.9970
+[2026-02-18 15:22:24] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:22:24] __main__ INFO: Train 94 36270
+[2026-02-18 15:22:37] __main__ INFO: Epoch 94 Step 100/390 lr 0.010000 loss 0.0221 (0.0232) acc@1 0.9922 (0.9934) acc@5 1.0000 (1.0000)
+[2026-02-18 15:22:50] __main__ INFO: Epoch 94 Step 200/390 lr 0.010000 loss 0.0071 (0.0224) acc@1 1.0000 (0.9934) acc@5 1.0000 (1.0000)
+[2026-02-18 15:23:03] __main__ INFO: Epoch 94 Step 300/390 lr 0.010000 loss 0.0319 (0.0230) acc@1 0.9844 (0.9931) acc@5 1.0000 (1.0000)
+[2026-02-18 15:23:15] __main__ INFO: Epoch 94 Step 390/390 lr 0.010000 loss 0.0445 (0.0226) acc@1 0.9844 (0.9931) acc@5 1.0000 (1.0000)
+[2026-02-18 15:23:15] __main__ INFO: Elapsed 51.19
+[2026-02-18 15:23:15] __main__ INFO: Val 94
+[2026-02-18 15:23:18] __main__ INFO: Epoch 94 loss 0.3715 acc@1 0.9107 acc@5 0.9969
+[2026-02-18 15:23:18] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:23:18] __main__ INFO: Train 95 36660
+[2026-02-18 15:23:31] __main__ INFO: Epoch 95 Step 100/390 lr 0.010000 loss 0.0858 (0.0214) acc@1 0.9609 (0.9927) acc@5 1.0000 (1.0000)
+[2026-02-18 15:23:44] __main__ INFO: Epoch 95 Step 200/390 lr 0.010000 loss 0.0275 (0.0224) acc@1 0.9922 (0.9924) acc@5 1.0000 (1.0000)
+[2026-02-18 15:23:57] __main__ INFO: Epoch 95 Step 300/390 lr 0.010000 loss 0.0132 (0.0212) acc@1 0.9922 (0.9930) acc@5 1.0000 (1.0000)
+[2026-02-18 15:24:09] __main__ INFO: Epoch 95 Step 390/390 lr 0.010000 loss 0.0276 (0.0208) acc@1 0.9844 (0.9933) acc@5 1.0000 (1.0000)
+[2026-02-18 15:24:09] __main__ INFO: Elapsed 50.91
+[2026-02-18 15:24:09] __main__ INFO: Val 95
+[2026-02-18 15:24:12] __main__ INFO: Epoch 95 loss 0.3755 acc@1 0.9109 acc@5 0.9965
+[2026-02-18 15:24:12] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:24:12] __main__ INFO: Train 96 37050
+[2026-02-18 15:24:25] __main__ INFO: Epoch 96 Step 100/390 lr 0.010000 loss 0.0182 (0.0198) acc@1 1.0000 (0.9945) acc@5 1.0000 (1.0000)
+[2026-02-18 15:24:38] __main__ INFO: Epoch 96 Step 200/390 lr 0.010000 loss 0.0514 (0.0199) acc@1 0.9766 (0.9942) acc@5 1.0000 (1.0000)
+[2026-02-18 15:24:51] __main__ INFO: Epoch 96 Step 300/390 lr 0.010000 loss 0.0440 (0.0203) acc@1 0.9922 (0.9942) acc@5 1.0000 (1.0000)
+[2026-02-18 15:25:03] __main__ INFO: Epoch 96 Step 390/390 lr 0.010000 loss 0.0044 (0.0197) acc@1 1.0000 (0.9943) acc@5 1.0000 (1.0000)
+[2026-02-18 15:25:03] __main__ INFO: Elapsed 51.05
+[2026-02-18 15:25:03] __main__ INFO: Val 96
+[2026-02-18 15:25:05] __main__ INFO: Epoch 96 loss 0.3806 acc@1 0.9130 acc@5 0.9968
+[2026-02-18 15:25:05] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:25:05] __main__ INFO: Train 97 37440
+[2026-02-18 15:25:19] __main__ INFO: Epoch 97 Step 100/390 lr 0.010000 loss 0.0202 (0.0189) acc@1 0.9922 (0.9938) acc@5 1.0000 (1.0000)
+[2026-02-18 15:25:31] __main__ INFO: Epoch 97 Step 200/390 lr 0.010000 loss 0.0074 (0.0175) acc@1 0.9922 (0.9947) acc@5 1.0000 (1.0000)
+[2026-02-18 15:25:44] __main__ INFO: Epoch 97 Step 300/390 lr 0.010000 loss 0.0186 (0.0181) acc@1 0.9922 (0.9945) acc@5 1.0000 (1.0000)
+[2026-02-18 15:25:56] __main__ INFO: Epoch 97 Step 390/390 lr 0.010000 loss 0.0348 (0.0189) acc@1 0.9922 (0.9940) acc@5 1.0000 (1.0000)
+[2026-02-18 15:25:56] __main__ INFO: Elapsed 51.08
+[2026-02-18 15:25:56] __main__ INFO: Val 97
+[2026-02-18 15:25:59] __main__ INFO: Epoch 97 loss 0.3717 acc@1 0.9134 acc@5 0.9967
+[2026-02-18 15:25:59] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:25:59] __main__ INFO: Train 98 37830
+[2026-02-18 15:26:12] __main__ INFO: Epoch 98 Step 100/390 lr 0.010000 loss 0.0093 (0.0181) acc@1 0.9922 (0.9937) acc@5 1.0000 (0.9999)
+[2026-02-18 15:26:25] __main__ INFO: Epoch 98 Step 200/390 lr 0.010000 loss 0.0315 (0.0179) acc@1 0.9922 (0.9941) acc@5 1.0000 (1.0000)
+[2026-02-18 15:26:38] __main__ INFO: Epoch 98 Step 300/390 lr 0.010000 loss 0.0135 (0.0170) acc@1 1.0000 (0.9945) acc@5 1.0000 (1.0000)
+[2026-02-18 15:26:50] __main__ INFO: Epoch 98 Step 390/390 lr 0.010000 loss 0.0154 (0.0170) acc@1 0.9922 (0.9947) acc@5 1.0000 (1.0000)
+[2026-02-18 15:26:50] __main__ INFO: Elapsed 51.23
+[2026-02-18 15:26:50] __main__ INFO: Val 98
+[2026-02-18 15:26:53] __main__ INFO: Epoch 98 loss 0.3798 acc@1 0.9134 acc@5 0.9968
+[2026-02-18 15:26:53] __main__ INFO: Elapsed 2.69
+[2026-02-18 15:26:53] __main__ INFO: Train 99 38220
+[2026-02-18 15:27:06] __main__ INFO: Epoch 99 Step 100/390 lr 0.010000 loss 0.0077 (0.0174) acc@1 1.0000 (0.9952) acc@5 1.0000 (0.9999)
+[2026-02-18 15:27:19] __main__ INFO: Epoch 99 Step 200/390 lr 0.010000 loss 0.0095 (0.0179) acc@1 1.0000 (0.9946) acc@5 1.0000 (1.0000)
+[2026-02-18 15:27:32] __main__ INFO: Epoch 99 Step 300/390 lr 0.010000 loss 0.0063 (0.0175) acc@1 1.0000 (0.9948) acc@5 1.0000 (1.0000)
+[2026-02-18 15:27:44] __main__ INFO: Epoch 99 Step 390/390 lr 0.010000 loss 0.0097 (0.0181) acc@1 0.9922 (0.9946) acc@5 1.0000 (1.0000)
+[2026-02-18 15:27:44] __main__ INFO: Elapsed 50.99
+[2026-02-18 15:27:44] __main__ INFO: Val 99
+[2026-02-18 15:27:47] __main__ INFO: Epoch 99 loss 0.3794 acc@1 0.9143 acc@5 0.9970
+[2026-02-18 15:27:47] __main__ INFO: Elapsed 2.69
+[2026-02-18 15:27:47] __main__ INFO: Train 100 38610
+[2026-02-18 15:28:00] __main__ INFO: Epoch 100 Step 100/390 lr 0.010000 loss 0.0332 (0.0181) acc@1 0.9766 (0.9941) acc@5 1.0000 (1.0000)
+[2026-02-18 15:28:13] __main__ INFO: Epoch 100 Step 200/390 lr 0.010000 loss 0.0248 (0.0181) acc@1 0.9844 (0.9944) acc@5 1.0000 (1.0000)
+[2026-02-18 15:28:26] __main__ INFO: Epoch 100 Step 300/390 lr 0.010000 loss 0.0047 (0.0171) acc@1 1.0000 (0.9949) acc@5 1.0000 (1.0000)
+[2026-02-18 15:28:38] __main__ INFO: Epoch 100 Step 390/390 lr 0.010000 loss 0.0106 (0.0171) acc@1 1.0000 (0.9948) acc@5 1.0000 (1.0000)
+[2026-02-18 15:28:38] __main__ INFO: Elapsed 51.11
+[2026-02-18 15:28:38] __main__ INFO: Val 100
+[2026-02-18 15:28:40] __main__ INFO: Epoch 100 loss 0.3790 acc@1 0.9154 acc@5 0.9965
+[2026-02-18 15:28:40] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:28:40] fvcore.common.checkpoint INFO: Saving checkpoint to experiments/cifar10/resnet/exp00/checkpoint_00100.pth
+[2026-02-18 15:28:40] __main__ INFO: Train 101 39000
+[2026-02-18 15:28:54] __main__ INFO: Epoch 101 Step 100/390 lr 0.010000 loss 0.0347 (0.0155) acc@1 0.9922 (0.9953) acc@5 1.0000 (1.0000)
+[2026-02-18 15:29:06] __main__ INFO: Epoch 101 Step 200/390 lr 0.010000 loss 0.0091 (0.0151) acc@1 1.0000 (0.9957) acc@5 1.0000 (1.0000)
+[2026-02-18 15:29:20] __main__ INFO: Epoch 101 Step 300/390 lr 0.010000 loss 0.0090 (0.0151) acc@1 1.0000 (0.9956) acc@5 1.0000 (1.0000)
+[2026-02-18 15:29:31] __main__ INFO: Epoch 101 Step 390/390 lr 0.010000 loss 0.0167 (0.0153) acc@1 0.9922 (0.9955) acc@5 1.0000 (1.0000)
+[2026-02-18 15:29:31] __main__ INFO: Elapsed 50.92
+[2026-02-18 15:29:31] __main__ INFO: Val 101
+[2026-02-18 15:29:34] __main__ INFO: Epoch 101 loss 0.3838 acc@1 0.9133 acc@5 0.9965
+[2026-02-18 15:29:34] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:29:34] __main__ INFO: Train 102 39390
+[2026-02-18 15:29:47] __main__ INFO: Epoch 102 Step 100/390 lr 0.010000 loss 0.0282 (0.0160) acc@1 0.9844 (0.9955) acc@5 1.0000 (1.0000)
+[2026-02-18 15:30:00] __main__ INFO: Epoch 102 Step 200/390 lr 0.010000 loss 0.0231 (0.0157) acc@1 0.9844 (0.9953) acc@5 1.0000 (1.0000)
+[2026-02-18 15:30:13] __main__ INFO: Epoch 102 Step 300/390 lr 0.010000 loss 0.0022 (0.0156) acc@1 1.0000 (0.9953) acc@5 1.0000 (1.0000)
+[2026-02-18 15:30:25] __main__ INFO: Epoch 102 Step 390/390 lr 0.010000 loss 0.0160 (0.0156) acc@1 0.9922 (0.9953) acc@5 1.0000 (1.0000)
+[2026-02-18 15:30:25] __main__ INFO: Elapsed 51.05
+[2026-02-18 15:30:25] __main__ INFO: Val 102
+[2026-02-18 15:30:28] __main__ INFO: Epoch 102 loss 0.3842 acc@1 0.9152 acc@5 0.9968
+[2026-02-18 15:30:28] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:30:28] __main__ INFO: Train 103 39780
+[2026-02-18 15:30:41] __main__ INFO: Epoch 103 Step 100/390 lr 0.010000 loss 0.0076 (0.0141) acc@1 1.0000 (0.9958) acc@5 1.0000 (1.0000)
+[2026-02-18 15:30:54] __main__ INFO: Epoch 103 Step 200/390 lr 0.010000 loss 0.0306 (0.0142) acc@1 0.9922 (0.9960) acc@5 1.0000 (1.0000)
+[2026-02-18 15:31:07] __main__ INFO: Epoch 103 Step 300/390 lr 0.010000 loss 0.0208 (0.0138) acc@1 0.9844 (0.9961) acc@5 1.0000 (1.0000)
+[2026-02-18 15:31:18] __main__ INFO: Epoch 103 Step 390/390 lr 0.010000 loss 0.0156 (0.0141) acc@1 0.9922 (0.9960) acc@5 1.0000 (1.0000)
+[2026-02-18 15:31:18] __main__ INFO: Elapsed 50.68
+[2026-02-18 15:31:18] __main__ INFO: Val 103
+[2026-02-18 15:31:21] __main__ INFO: Epoch 103 loss 0.3947 acc@1 0.9132 acc@5 0.9970
+[2026-02-18 15:31:21] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:31:21] __main__ INFO: Train 104 40170
+[2026-02-18 15:31:34] __main__ INFO: Epoch 104 Step 100/390 lr 0.010000 loss 0.0120 (0.0124) acc@1 0.9922 (0.9966) acc@5 1.0000 (1.0000)
+[2026-02-18 15:31:47] __main__ INFO: Epoch 104 Step 200/390 lr 0.010000 loss 0.0029 (0.0128) acc@1 1.0000 (0.9965) acc@5 1.0000 (1.0000)
+[2026-02-18 15:32:00] __main__ INFO: Epoch 104 Step 300/390 lr 0.010000 loss 0.0012 (0.0129) acc@1 1.0000 (0.9966) acc@5 1.0000 (1.0000)
+[2026-02-18 15:32:12] __main__ INFO: Epoch 104 Step 390/390 lr 0.010000 loss 0.0246 (0.0130) acc@1 0.9922 (0.9966) acc@5 1.0000 (1.0000)
+[2026-02-18 15:32:12] __main__ INFO: Elapsed 51.15
+[2026-02-18 15:32:12] __main__ INFO: Val 104
+[2026-02-18 15:32:15] __main__ INFO: Epoch 104 loss 0.3875 acc@1 0.9147 acc@5 0.9969
+[2026-02-18 15:32:15] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:32:15] __main__ INFO: Train 105 40560
+[2026-02-18 15:32:28] __main__ INFO: Epoch 105 Step 100/390 lr 0.010000 loss 0.0287 (0.0121) acc@1 0.9922 (0.9960) acc@5 1.0000 (1.0000)
+[2026-02-18 15:32:41] __main__ INFO: Epoch 105 Step 200/390 lr 0.010000 loss 0.0127 (0.0133) acc@1 0.9922 (0.9957) acc@5 1.0000 (1.0000)
+[2026-02-18 15:32:54] __main__ INFO: Epoch 105 Step 300/390 lr 0.010000 loss 0.0057 (0.0136) acc@1 1.0000 (0.9958) acc@5 1.0000 (1.0000)
+[2026-02-18 15:33:06] __main__ INFO: Epoch 105 Step 390/390 lr 0.010000 loss 0.0166 (0.0139) acc@1 0.9922 (0.9958) acc@5 1.0000 (1.0000)
+[2026-02-18 15:33:06] __main__ INFO: Elapsed 51.00
+[2026-02-18 15:33:06] __main__ INFO: Val 105
+[2026-02-18 15:33:09] __main__ INFO: Epoch 105 loss 0.3932 acc@1 0.9153 acc@5 0.9971
+[2026-02-18 15:33:09] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:33:09] __main__ INFO: Train 106 40950
+[2026-02-18 15:33:22] __main__ INFO: Epoch 106 Step 100/390 lr 0.010000 loss 0.0107 (0.0131) acc@1 0.9922 (0.9964) acc@5 1.0000 (1.0000)
+[2026-02-18 15:33:35] __main__ INFO: Epoch 106 Step 200/390 lr 0.010000 loss 0.0121 (0.0127) acc@1 1.0000 (0.9965) acc@5 1.0000 (1.0000)
+[2026-02-18 15:33:48] __main__ INFO: Epoch 106 Step 300/390 lr 0.010000 loss 0.0059 (0.0125) acc@1 1.0000 (0.9966) acc@5 1.0000 (1.0000)
+[2026-02-18 15:34:00] __main__ INFO: Epoch 106 Step 390/390 lr 0.010000 loss 0.0052 (0.0121) acc@1 1.0000 (0.9967) acc@5 1.0000 (1.0000)
+[2026-02-18 15:34:00] __main__ INFO: Elapsed 51.16
+[2026-02-18 15:34:00] __main__ INFO: Val 106
+[2026-02-18 15:34:02] __main__ INFO: Epoch 106 loss 0.3995 acc@1 0.9146 acc@5 0.9965
+[2026-02-18 15:34:02] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:34:02] __main__ INFO: Train 107 41340
+[2026-02-18 15:34:16] __main__ INFO: Epoch 107 Step 100/390 lr 0.010000 loss 0.0122 (0.0115) acc@1 1.0000 (0.9963) acc@5 1.0000 (1.0000)
+[2026-02-18 15:34:28] __main__ INFO: Epoch 107 Step 200/390 lr 0.010000 loss 0.0493 (0.0118) acc@1 0.9766 (0.9965) acc@5 1.0000 (1.0000)
+[2026-02-18 15:34:41] __main__ INFO: Epoch 107 Step 300/390 lr 0.010000 loss 0.0219 (0.0117) acc@1 0.9922 (0.9965) acc@5 1.0000 (1.0000)
+[2026-02-18 15:34:53] __main__ INFO: Epoch 107 Step 390/390 lr 0.010000 loss 0.0076 (0.0118) acc@1 1.0000 (0.9967) acc@5 1.0000 (1.0000)
+[2026-02-18 15:34:53] __main__ INFO: Elapsed 50.77
+[2026-02-18 15:34:53] __main__ INFO: Val 107
+[2026-02-18 15:34:56] __main__ INFO: Epoch 107 loss 0.4089 acc@1 0.9128 acc@5 0.9965
+[2026-02-18 15:34:56] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:34:56] __main__ INFO: Train 108 41730
+[2026-02-18 15:35:09] __main__ INFO: Epoch 108 Step 100/390 lr 0.010000 loss 0.0023 (0.0130) acc@1 1.0000 (0.9952) acc@5 1.0000 (1.0000)
+[2026-02-18 15:35:22] __main__ INFO: Epoch 108 Step 200/390 lr 0.010000 loss 0.0386 (0.0118) acc@1 0.9844 (0.9962) acc@5 1.0000 (1.0000)
+[2026-02-18 15:35:35] __main__ INFO: Epoch 108 Step 300/390 lr 0.010000 loss 0.0047 (0.0111) acc@1 1.0000 (0.9966) acc@5 1.0000 (1.0000)
+[2026-02-18 15:35:47] __main__ INFO: Epoch 108 Step 390/390 lr 0.010000 loss 0.0136 (0.0111) acc@1 0.9922 (0.9967) acc@5 1.0000 (1.0000)
+[2026-02-18 15:35:47] __main__ INFO: Elapsed 51.07
+[2026-02-18 15:35:47] __main__ INFO: Val 108
+[2026-02-18 15:35:50] __main__ INFO: Epoch 108 loss 0.4035 acc@1 0.9153 acc@5 0.9971
+[2026-02-18 15:35:50] __main__ INFO: Elapsed 2.68
+[2026-02-18 15:35:50] __main__ INFO: Train 109 42120
+[2026-02-18 15:36:03] __main__ INFO: Epoch 109 Step 100/390 lr 0.010000 loss 0.0054 (0.0094) acc@1 1.0000 (0.9977) acc@5 1.0000 (1.0000)
+[2026-02-18 15:36:16] __main__ INFO: Epoch 109 Step 200/390 lr 0.010000 loss 0.0367 (0.0094) acc@1 0.9922 (0.9977) acc@5 1.0000 (1.0000)
+[2026-02-18 15:36:29] __main__ INFO: Epoch 109 Step 300/390 lr 0.010000 loss 0.0024 (0.0101) acc@1 1.0000 (0.9974) acc@5 1.0000 (1.0000)
+[2026-02-18 15:36:41] __main__ INFO: Epoch 109 Step 390/390 lr 0.010000 loss 0.0064 (0.0106) acc@1 1.0000 (0.9972) acc@5 1.0000 (1.0000)
+[2026-02-18 15:36:41] __main__ INFO: Elapsed 51.17
+[2026-02-18 15:36:41] __main__ INFO: Val 109
+[2026-02-18 15:36:43] __main__ INFO: Epoch 109 loss 0.4256 acc@1 0.9131 acc@5 0.9963
+[2026-02-18 15:36:43] __main__ INFO: Elapsed 2.68
+[2026-02-18 15:36:43] __main__ INFO: Train 110 42510
+[2026-02-18 15:36:57] __main__ INFO: Epoch 110 Step 100/390 lr 0.010000 loss 0.0105 (0.0131) acc@1 0.9922 (0.9954) acc@5 1.0000 (1.0000)
+[2026-02-18 15:37:09] __main__ INFO: Epoch 110 Step 200/390 lr 0.010000 loss 0.0685 (0.0126) acc@1 0.9766 (0.9963) acc@5 1.0000 (1.0000)
+[2026-02-18 15:37:22] __main__ INFO: Epoch 110 Step 300/390 lr 0.010000 loss 0.0054 (0.0122) acc@1 1.0000 (0.9965) acc@5 1.0000 (1.0000)
+[2026-02-18 15:37:34] __main__ INFO: Epoch 110 Step 390/390 lr 0.010000 loss 0.0050 (0.0122) acc@1 1.0000 (0.9965) acc@5 1.0000 (1.0000)
+[2026-02-18 15:37:34] __main__ INFO: Elapsed 50.96
+[2026-02-18 15:37:34] __main__ INFO: Val 110
+[2026-02-18 15:37:37] __main__ INFO: Epoch 110 loss 0.4196 acc@1 0.9130 acc@5 0.9967
+[2026-02-18 15:37:37] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:37:37] __main__ INFO: Train 111 42900
+[2026-02-18 15:37:50] __main__ INFO: Epoch 111 Step 100/390 lr 0.010000 loss 0.0076 (0.0116) acc@1 1.0000 (0.9962) acc@5 1.0000 (1.0000)
+[2026-02-18 15:38:03] __main__ INFO: Epoch 111 Step 200/390 lr 0.010000 loss 0.0183 (0.0116) acc@1 0.9922 (0.9964) acc@5 1.0000 (1.0000)
+[2026-02-18 15:38:16] __main__ INFO: Epoch 111 Step 300/390 lr 0.010000 loss 0.0047 (0.0120) acc@1 1.0000 (0.9962) acc@5 1.0000 (1.0000)
+[2026-02-18 15:38:28] __main__ INFO: Epoch 111 Step 390/390 lr 0.010000 loss 0.0022 (0.0120) acc@1 1.0000 (0.9962) acc@5 1.0000 (1.0000)
+[2026-02-18 15:38:28] __main__ INFO: Elapsed 50.99
+[2026-02-18 15:38:28] __main__ INFO: Val 111
+[2026-02-18 15:38:31] __main__ INFO: Epoch 111 loss 0.4212 acc@1 0.9127 acc@5 0.9968
+[2026-02-18 15:38:31] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:38:31] __main__ INFO: Train 112 43290
+[2026-02-18 15:38:44] __main__ INFO: Epoch 112 Step 100/390 lr 0.010000 loss 0.0107 (0.0111) acc@1 0.9922 (0.9967) acc@5 1.0000 (1.0000)
+[2026-02-18 15:38:57] __main__ INFO: Epoch 112 Step 200/390 lr 0.010000 loss 0.0096 (0.0114) acc@1 1.0000 (0.9967) acc@5 1.0000 (1.0000)
+[2026-02-18 15:39:10] __main__ INFO: Epoch 112 Step 300/390 lr 0.010000 loss 0.0072 (0.0116) acc@1 1.0000 (0.9967) acc@5 1.0000 (1.0000)
+[2026-02-18 15:39:22] __main__ INFO: Epoch 112 Step 390/390 lr 0.010000 loss 0.0200 (0.0116) acc@1 0.9922 (0.9966) acc@5 1.0000 (1.0000)
+[2026-02-18 15:39:22] __main__ INFO: Elapsed 50.85
+[2026-02-18 15:39:22] __main__ INFO: Val 112
+[2026-02-18 15:39:24] __main__ INFO: Epoch 112 loss 0.4171 acc@1 0.9137 acc@5 0.9965
+[2026-02-18 15:39:24] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:39:24] __main__ INFO: Train 113 43680
+[2026-02-18 15:39:38] __main__ INFO: Epoch 113 Step 100/390 lr 0.010000 loss 0.0070 (0.0096) acc@1 1.0000 (0.9972) acc@5 1.0000 (1.0000)
+[2026-02-18 15:39:50] __main__ INFO: Epoch 113 Step 200/390 lr 0.010000 loss 0.0064 (0.0095) acc@1 1.0000 (0.9975) acc@5 1.0000 (1.0000)
+[2026-02-18 15:40:03] __main__ INFO: Epoch 113 Step 300/390 lr 0.010000 loss 0.0084 (0.0096) acc@1 1.0000 (0.9974) acc@5 1.0000 (1.0000)
+[2026-02-18 15:40:15] __main__ INFO: Epoch 113 Step 390/390 lr 0.010000 loss 0.0037 (0.0100) acc@1 1.0000 (0.9972) acc@5 1.0000 (1.0000)
+[2026-02-18 15:40:15] __main__ INFO: Elapsed 51.11
+[2026-02-18 15:40:15] __main__ INFO: Val 113
+[2026-02-18 15:40:18] __main__ INFO: Epoch 113 loss 0.4185 acc@1 0.9124 acc@5 0.9969
+[2026-02-18 15:40:18] __main__ INFO: Elapsed 2.68
+[2026-02-18 15:40:18] __main__ INFO: Train 114 44070
+[2026-02-18 15:40:31] __main__ INFO: Epoch 114 Step 100/390 lr 0.010000 loss 0.0028 (0.0104) acc@1 1.0000 (0.9968) acc@5 1.0000 (1.0000)
+[2026-02-18 15:40:44] __main__ INFO: Epoch 114 Step 200/390 lr 0.010000 loss 0.0061 (0.0099) acc@1 1.0000 (0.9970) acc@5 1.0000 (1.0000)
+[2026-02-18 15:40:57] __main__ INFO: Epoch 114 Step 300/390 lr 0.010000 loss 0.0028 (0.0096) acc@1 1.0000 (0.9971) acc@5 1.0000 (1.0000)
+[2026-02-18 15:41:09] __main__ INFO: Epoch 114 Step 390/390 lr 0.010000 loss 0.0013 (0.0100) acc@1 1.0000 (0.9970) acc@5 1.0000 (1.0000)
+[2026-02-18 15:41:09] __main__ INFO: Elapsed 50.79
+[2026-02-18 15:41:09] __main__ INFO: Val 114
+[2026-02-18 15:41:12] __main__ INFO: Epoch 114 loss 0.4212 acc@1 0.9137 acc@5 0.9968
+[2026-02-18 15:41:12] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:41:12] __main__ INFO: Train 115 44460
+[2026-02-18 15:41:25] __main__ INFO: Epoch 115 Step 100/390 lr 0.010000 loss 0.0025 (0.0087) acc@1 1.0000 (0.9978) acc@5 1.0000 (1.0000)
+[2026-02-18 15:41:38] __main__ INFO: Epoch 115 Step 200/390 lr 0.010000 loss 0.0061 (0.0097) acc@1 1.0000 (0.9971) acc@5 1.0000 (1.0000)
+[2026-02-18 15:41:51] __main__ INFO: Epoch 115 Step 300/390 lr 0.010000 loss 0.0082 (0.0096) acc@1 0.9922 (0.9971) acc@5 1.0000 (1.0000)
+[2026-02-18 15:42:03] __main__ INFO: Epoch 115 Step 390/390 lr 0.010000 loss 0.0090 (0.0095) acc@1 1.0000 (0.9971) acc@5 1.0000 (1.0000)
+[2026-02-18 15:42:03] __main__ INFO: Elapsed 51.23
+[2026-02-18 15:42:03] __main__ INFO: Val 115
+[2026-02-18 15:42:05] __main__ INFO: Epoch 115 loss 0.4242 acc@1 0.9138 acc@5 0.9969
+[2026-02-18 15:42:05] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:42:05] __main__ INFO: Train 116 44850
+[2026-02-18 15:42:19] __main__ INFO: Epoch 116 Step 100/390 lr 0.010000 loss 0.0011 (0.0112) acc@1 1.0000 (0.9967) acc@5 1.0000 (1.0000)
+[2026-02-18 15:42:31] __main__ INFO: Epoch 116 Step 200/390 lr 0.010000 loss 0.0482 (0.0118) acc@1 0.9844 (0.9964) acc@5 1.0000 (1.0000)
+[2026-02-18 15:42:44] __main__ INFO: Epoch 116 Step 300/390 lr 0.010000 loss 0.0031 (0.0109) acc@1 1.0000 (0.9968) acc@5 1.0000 (1.0000)
+[2026-02-18 15:42:56] __main__ INFO: Epoch 116 Step 390/390 lr 0.010000 loss 0.0053 (0.0105) acc@1 1.0000 (0.9969) acc@5 1.0000 (1.0000)
+[2026-02-18 15:42:56] __main__ INFO: Elapsed 50.98
+[2026-02-18 15:42:56] __main__ INFO: Val 116
+[2026-02-18 15:42:59] __main__ INFO: Epoch 116 loss 0.4248 acc@1 0.9128 acc@5 0.9963
+[2026-02-18 15:42:59] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:42:59] __main__ INFO: Train 117 45240
+[2026-02-18 15:43:12] __main__ INFO: Epoch 117 Step 100/390 lr 0.010000 loss 0.0262 (0.0085) acc@1 0.9922 (0.9979) acc@5 1.0000 (1.0000)
+[2026-02-18 15:43:25] __main__ INFO: Epoch 117 Step 200/390 lr 0.010000 loss 0.0381 (0.0087) acc@1 0.9922 (0.9977) acc@5 1.0000 (1.0000)
+[2026-02-18 15:43:38] __main__ INFO: Epoch 117 Step 300/390 lr 0.010000 loss 0.0088 (0.0090) acc@1 1.0000 (0.9977) acc@5 1.0000 (1.0000)
+[2026-02-18 15:43:50] __main__ INFO: Epoch 117 Step 390/390 lr 0.010000 loss 0.0037 (0.0089) acc@1 1.0000 (0.9977) acc@5 1.0000 (1.0000)
+[2026-02-18 15:43:50] __main__ INFO: Elapsed 50.90
+[2026-02-18 15:43:50] __main__ INFO: Val 117
+[2026-02-18 15:43:53] __main__ INFO: Epoch 117 loss 0.4335 acc@1 0.9137 acc@5 0.9966
+[2026-02-18 15:43:53] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:43:53] __main__ INFO: Train 118 45630
+[2026-02-18 15:44:06] __main__ INFO: Epoch 118 Step 100/390 lr 0.010000 loss 0.0035 (0.0088) acc@1 1.0000 (0.9975) acc@5 1.0000 (1.0000)
+[2026-02-18 15:44:19] __main__ INFO: Epoch 118 Step 200/390 lr 0.010000 loss 0.0042 (0.0094) acc@1 1.0000 (0.9972) acc@5 1.0000 (1.0000)
+[2026-02-18 15:44:32] __main__ INFO: Epoch 118 Step 300/390 lr 0.010000 loss 0.0037 (0.0094) acc@1 1.0000 (0.9973) acc@5 1.0000 (1.0000)
+[2026-02-18 15:44:44] __main__ INFO: Epoch 118 Step 390/390 lr 0.010000 loss 0.0147 (0.0096) acc@1 0.9922 (0.9971) acc@5 1.0000 (1.0000)
+[2026-02-18 15:44:44] __main__ INFO: Elapsed 51.47
+[2026-02-18 15:44:44] __main__ INFO: Val 118
+[2026-02-18 15:44:47] __main__ INFO: Epoch 118 loss 0.4206 acc@1 0.9125 acc@5 0.9968
+[2026-02-18 15:44:47] __main__ INFO: Elapsed 2.66
+[2026-02-18 15:44:47] __main__ INFO: Train 119 46020
+[2026-02-18 15:45:00] __main__ INFO: Epoch 119 Step 100/390 lr 0.010000 loss 0.0021 (0.0099) acc@1 1.0000 (0.9972) acc@5 1.0000 (1.0000)
+[2026-02-18 15:45:13] __main__ INFO: Epoch 119 Step 200/390 lr 0.010000 loss 0.0024 (0.0093) acc@1 1.0000 (0.9975) acc@5 1.0000 (1.0000)
+[2026-02-18 15:45:26] __main__ INFO: Epoch 119 Step 300/390 lr 0.010000 loss 0.0027 (0.0094) acc@1 1.0000 (0.9975) acc@5 1.0000 (1.0000)
+[2026-02-18 15:45:38] __main__ INFO: Epoch 119 Step 390/390 lr 0.010000 loss 0.0121 (0.0093) acc@1 1.0000 (0.9974) acc@5 1.0000 (1.0000)
+[2026-02-18 15:45:38] __main__ INFO: Elapsed 50.89
+[2026-02-18 15:45:38] __main__ INFO: Val 119
+[2026-02-18 15:45:40] __main__ INFO: Epoch 119 loss 0.4263 acc@1 0.9143 acc@5 0.9964
+[2026-02-18 15:45:40] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:45:40] __main__ INFO: Train 120 46410
+[2026-02-18 15:45:54] __main__ INFO: Epoch 120 Step 100/390 lr 0.010000 loss 0.0018 (0.0085) acc@1 1.0000 (0.9977) acc@5 1.0000 (1.0000)
+[2026-02-18 15:46:06] __main__ INFO: Epoch 120 Step 200/390 lr 0.010000 loss 0.0038 (0.0092) acc@1 1.0000 (0.9973) acc@5 1.0000 (1.0000)
+[2026-02-18 15:46:19] __main__ INFO: Epoch 120 Step 300/390 lr 0.010000 loss 0.0044 (0.0088) acc@1 1.0000 (0.9975) acc@5 1.0000 (1.0000)
+[2026-02-18 15:46:31] __main__ INFO: Epoch 120 Step 390/390 lr 0.010000 loss 0.0026 (0.0088) acc@1 1.0000 (0.9976) acc@5 1.0000 (1.0000)
+[2026-02-18 15:46:31] __main__ INFO: Elapsed 51.10
+[2026-02-18 15:46:31] __main__ INFO: Val 120
+[2026-02-18 15:46:34] __main__ INFO: Epoch 120 loss 0.4221 acc@1 0.9148 acc@5 0.9965
+[2026-02-18 15:46:34] __main__ INFO: Elapsed 2.68
+[2026-02-18 15:46:34] __main__ INFO: Train 121 46800
+[2026-02-18 15:46:47] __main__ INFO: Epoch 121 Step 100/390 lr 0.001000 loss 0.0014 (0.0096) acc@1 1.0000 (0.9969) acc@5 1.0000 (1.0000)
+[2026-02-18 15:47:00] __main__ INFO: Epoch 121 Step 200/390 lr 0.001000 loss 0.0104 (0.0089) acc@1 1.0000 (0.9973) acc@5 1.0000 (1.0000)
+[2026-02-18 15:47:13] __main__ INFO: Epoch 121 Step 300/390 lr 0.001000 loss 0.0125 (0.0081) acc@1 0.9922 (0.9977) acc@5 1.0000 (1.0000)
+[2026-02-18 15:47:25] __main__ INFO: Epoch 121 Step 390/390 lr 0.001000 loss 0.0041 (0.0076) acc@1 1.0000 (0.9978) acc@5 1.0000 (1.0000)
+[2026-02-18 15:47:25] __main__ INFO: Elapsed 50.99
+[2026-02-18 15:47:25] __main__ INFO: Val 121
+[2026-02-18 15:47:28] __main__ INFO: Epoch 121 loss 0.4139 acc@1 0.9161 acc@5 0.9967
+[2026-02-18 15:47:28] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:47:28] __main__ INFO: Train 122 47190
+[2026-02-18 15:47:41] __main__ INFO: Epoch 122 Step 100/390 lr 0.001000 loss 0.0031 (0.0063) acc@1 1.0000 (0.9984) acc@5 1.0000 (1.0000)
+[2026-02-18 15:47:54] __main__ INFO: Epoch 122 Step 200/390 lr 0.001000 loss 0.0128 (0.0066) acc@1 0.9922 (0.9983) acc@5 1.0000 (1.0000)
+[2026-02-18 15:48:07] __main__ INFO: Epoch 122 Step 300/390 lr 0.001000 loss 0.0012 (0.0071) acc@1 1.0000 (0.9981) acc@5 1.0000 (1.0000)
+[2026-02-18 15:48:19] __main__ INFO: Epoch 122 Step 390/390 lr 0.001000 loss 0.0008 (0.0064) acc@1 1.0000 (0.9984) acc@5 1.0000 (1.0000)
+[2026-02-18 15:48:19] __main__ INFO: Elapsed 51.08
+[2026-02-18 15:48:19] __main__ INFO: Val 122
+[2026-02-18 15:48:22] __main__ INFO: Epoch 122 loss 0.4100 acc@1 0.9172 acc@5 0.9965
+[2026-02-18 15:48:22] __main__ INFO: Elapsed 2.69
+[2026-02-18 15:48:22] __main__ INFO: Train 123 47580
+[2026-02-18 15:48:35] __main__ INFO: Epoch 123 Step 100/390 lr 0.001000 loss 0.0012 (0.0068) acc@1 1.0000 (0.9984) acc@5 1.0000 (1.0000)
+[2026-02-18 15:48:48] __main__ INFO: Epoch 123 Step 200/390 lr 0.001000 loss 0.0351 (0.0065) acc@1 0.9922 (0.9986) acc@5 1.0000 (1.0000)
+[2026-02-18 15:49:01] __main__ INFO: Epoch 123 Step 300/390 lr 0.001000 loss 0.0097 (0.0063) acc@1 1.0000 (0.9986) acc@5 1.0000 (1.0000)
+[2026-02-18 15:49:13] __main__ INFO: Epoch 123 Step 390/390 lr 0.001000 loss 0.0148 (0.0062) acc@1 0.9922 (0.9987) acc@5 1.0000 (1.0000)
+[2026-02-18 15:49:13] __main__ INFO: Elapsed 51.15
+[2026-02-18 15:49:13] __main__ INFO: Val 123
+[2026-02-18 15:49:15] __main__ INFO: Epoch 123 loss 0.4108 acc@1 0.9163 acc@5 0.9967
+[2026-02-18 15:49:15] __main__ INFO: Elapsed 2.63
+[2026-02-18 15:49:15] __main__ INFO: Train 124 47970
+[2026-02-18 15:49:29] __main__ INFO: Epoch 124 Step 100/390 lr 0.001000 loss 0.0026 (0.0063) acc@1 1.0000 (0.9983) acc@5 1.0000 (1.0000)
+[2026-02-18 15:49:41] __main__ INFO: Epoch 124 Step 200/390 lr 0.001000 loss 0.0011 (0.0059) acc@1 1.0000 (0.9985) acc@5 1.0000 (1.0000)
+[2026-02-18 15:49:54] __main__ INFO: Epoch 124 Step 300/390 lr 0.001000 loss 0.0156 (0.0065) acc@1 0.9922 (0.9982) acc@5 1.0000 (1.0000)
+[2026-02-18 15:50:06] __main__ INFO: Epoch 124 Step 390/390 lr 0.001000 loss 0.0119 (0.0062) acc@1 0.9922 (0.9983) acc@5 1.0000 (1.0000)
+[2026-02-18 15:50:06] __main__ INFO: Elapsed 51.01
+[2026-02-18 15:50:06] __main__ INFO: Val 124
+[2026-02-18 15:50:09] __main__ INFO: Epoch 124 loss 0.4122 acc@1 0.9167 acc@5 0.9967
+[2026-02-18 15:50:09] __main__ INFO: Elapsed 2.62
+[2026-02-18 15:50:09] __main__ INFO: Train 125 48360
+[2026-02-18 15:50:22] __main__ INFO: Epoch 125 Step 100/390 lr 0.001000 loss 0.0037 (0.0057) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 15:50:35] __main__ INFO: Epoch 125 Step 200/390 lr 0.001000 loss 0.0051 (0.0058) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 15:50:48] __main__ INFO: Epoch 125 Step 300/390 lr 0.001000 loss 0.0054 (0.0059) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 15:51:00] __main__ INFO: Epoch 125 Step 390/390 lr 0.001000 loss 0.0082 (0.0058) acc@1 1.0000 (0.9987) acc@5 1.0000 (1.0000)
+[2026-02-18 15:51:00] __main__ INFO: Elapsed 51.20
+[2026-02-18 15:51:00] __main__ INFO: Val 125
+[2026-02-18 15:51:03] __main__ INFO: Epoch 125 loss 0.4123 acc@1 0.9166 acc@5 0.9966
+[2026-02-18 15:51:03] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:51:03] __main__ INFO: Train 126 48750
+[2026-02-18 15:51:16] __main__ INFO: Epoch 126 Step 100/390 lr 0.001000 loss 0.0291 (0.0060) acc@1 0.9922 (0.9987) acc@5 1.0000 (1.0000)
+[2026-02-18 15:51:29] __main__ INFO: Epoch 126 Step 200/390 lr 0.001000 loss 0.0012 (0.0063) acc@1 1.0000 (0.9987) acc@5 1.0000 (1.0000)
+[2026-02-18 15:51:42] __main__ INFO: Epoch 126 Step 300/390 lr 0.001000 loss 0.0030 (0.0058) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 15:51:54] __main__ INFO: Epoch 126 Step 390/390 lr 0.001000 loss 0.0031 (0.0057) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 15:51:54] __main__ INFO: Elapsed 51.16
+[2026-02-18 15:51:54] __main__ INFO: Val 126
+[2026-02-18 15:51:57] __main__ INFO: Epoch 126 loss 0.4105 acc@1 0.9173 acc@5 0.9966
+[2026-02-18 15:51:57] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:51:57] __main__ INFO: Train 127 49140
+[2026-02-18 15:52:10] __main__ INFO: Epoch 127 Step 100/390 lr 0.001000 loss 0.0008 (0.0064) acc@1 1.0000 (0.9980) acc@5 1.0000 (1.0000)
+[2026-02-18 15:52:23] __main__ INFO: Epoch 127 Step 200/390 lr 0.001000 loss 0.0015 (0.0061) acc@1 1.0000 (0.9984) acc@5 1.0000 (1.0000)
+[2026-02-18 15:52:36] __main__ INFO: Epoch 127 Step 300/390 lr 0.001000 loss 0.0040 (0.0063) acc@1 1.0000 (0.9985) acc@5 1.0000 (1.0000)
+[2026-02-18 15:52:48] __main__ INFO: Epoch 127 Step 390/390 lr 0.001000 loss 0.0021 (0.0064) acc@1 1.0000 (0.9984) acc@5 1.0000 (1.0000)
+[2026-02-18 15:52:48] __main__ INFO: Elapsed 51.03
+[2026-02-18 15:52:48] __main__ INFO: Val 127
+[2026-02-18 15:52:50] __main__ INFO: Epoch 127 loss 0.4108 acc@1 0.9170 acc@5 0.9968
+[2026-02-18 15:52:50] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:52:50] __main__ INFO: Train 128 49530
+[2026-02-18 15:53:04] __main__ INFO: Epoch 128 Step 100/390 lr 0.001000 loss 0.0356 (0.0061) acc@1 0.9922 (0.9984) acc@5 1.0000 (1.0000)
+[2026-02-18 15:53:16] __main__ INFO: Epoch 128 Step 200/390 lr 0.001000 loss 0.0041 (0.0061) acc@1 1.0000 (0.9984) acc@5 1.0000 (1.0000)
+[2026-02-18 15:53:29] __main__ INFO: Epoch 128 Step 300/390 lr 0.001000 loss 0.0066 (0.0058) acc@1 1.0000 (0.9985) acc@5 1.0000 (1.0000)
+[2026-02-18 15:53:41] __main__ INFO: Epoch 128 Step 390/390 lr 0.001000 loss 0.0036 (0.0057) acc@1 1.0000 (0.9986) acc@5 1.0000 (1.0000)
+[2026-02-18 15:53:41] __main__ INFO: Elapsed 50.78
+[2026-02-18 15:53:41] __main__ INFO: Val 128
+[2026-02-18 15:53:44] __main__ INFO: Epoch 128 loss 0.4099 acc@1 0.9176 acc@5 0.9966
+[2026-02-18 15:53:44] __main__ INFO: Elapsed 2.62
+[2026-02-18 15:53:44] __main__ INFO: Train 129 49920
+[2026-02-18 15:53:57] __main__ INFO: Epoch 129 Step 100/390 lr 0.001000 loss 0.0037 (0.0051) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 15:54:10] __main__ INFO: Epoch 129 Step 200/390 lr 0.001000 loss 0.0156 (0.0053) acc@1 0.9922 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 15:54:23] __main__ INFO: Epoch 129 Step 300/390 lr 0.001000 loss 0.0011 (0.0050) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 15:54:35] __main__ INFO: Epoch 129 Step 390/390 lr 0.001000 loss 0.0054 (0.0049) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 15:54:35] __main__ INFO: Elapsed 50.90
+[2026-02-18 15:54:35] __main__ INFO: Val 129
+[2026-02-18 15:54:37] __main__ INFO: Epoch 129 loss 0.4108 acc@1 0.9163 acc@5 0.9967
+[2026-02-18 15:54:37] __main__ INFO: Elapsed 2.63
+[2026-02-18 15:54:37] __main__ INFO: Train 130 50310
+[2026-02-18 15:54:51] __main__ INFO: Epoch 130 Step 100/390 lr 0.001000 loss 0.0021 (0.0054) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 15:55:03] __main__ INFO: Epoch 130 Step 200/390 lr 0.001000 loss 0.0010 (0.0053) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 15:55:16] __main__ INFO: Epoch 130 Step 300/390 lr 0.001000 loss 0.0028 (0.0050) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 15:55:28] __main__ INFO: Epoch 130 Step 390/390 lr 0.001000 loss 0.0024 (0.0050) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 15:55:28] __main__ INFO: Elapsed 51.03
+[2026-02-18 15:55:28] __main__ INFO: Val 130
+[2026-02-18 15:55:31] __main__ INFO: Epoch 130 loss 0.4133 acc@1 0.9174 acc@5 0.9967
+[2026-02-18 15:55:31] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:55:31] __main__ INFO: Train 131 50700
+[2026-02-18 15:55:44] __main__ INFO: Epoch 131 Step 100/390 lr 0.001000 loss 0.0018 (0.0051) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 15:55:57] __main__ INFO: Epoch 131 Step 200/390 lr 0.001000 loss 0.0026 (0.0049) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 15:56:10] __main__ INFO: Epoch 131 Step 300/390 lr 0.001000 loss 0.0051 (0.0051) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 15:56:22] __main__ INFO: Epoch 131 Step 390/390 lr 0.001000 loss 0.0010 (0.0050) acc@1 1.0000 (0.9987) acc@5 1.0000 (1.0000)
+[2026-02-18 15:56:22] __main__ INFO: Elapsed 51.01
+[2026-02-18 15:56:22] __main__ INFO: Val 131
+[2026-02-18 15:56:25] __main__ INFO: Epoch 131 loss 0.4110 acc@1 0.9170 acc@5 0.9967
+[2026-02-18 15:56:25] __main__ INFO: Elapsed 2.68
+[2026-02-18 15:56:25] __main__ INFO: Train 132 51090
+[2026-02-18 15:56:38] __main__ INFO: Epoch 132 Step 100/390 lr 0.001000 loss 0.0090 (0.0049) acc@1 0.9922 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 15:56:51] __main__ INFO: Epoch 132 Step 200/390 lr 0.001000 loss 0.0029 (0.0050) acc@1 1.0000 (0.9986) acc@5 1.0000 (1.0000)
+[2026-02-18 15:57:04] __main__ INFO: Epoch 132 Step 300/390 lr 0.001000 loss 0.0024 (0.0050) acc@1 1.0000 (0.9987) acc@5 1.0000 (1.0000)
+[2026-02-18 15:57:16] __main__ INFO: Epoch 132 Step 390/390 lr 0.001000 loss 0.0023 (0.0049) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 15:57:16] __main__ INFO: Elapsed 50.97
+[2026-02-18 15:57:16] __main__ INFO: Val 132
+[2026-02-18 15:57:18] __main__ INFO: Epoch 132 loss 0.4149 acc@1 0.9171 acc@5 0.9969
+[2026-02-18 15:57:18] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:57:18] __main__ INFO: Train 133 51480
+[2026-02-18 15:57:32] __main__ INFO: Epoch 133 Step 100/390 lr 0.001000 loss 0.0062 (0.0057) acc@1 1.0000 (0.9979) acc@5 1.0000 (1.0000)
+[2026-02-18 15:57:44] __main__ INFO: Epoch 133 Step 200/390 lr 0.001000 loss 0.0112 (0.0058) acc@1 0.9922 (0.9983) acc@5 1.0000 (1.0000)
+[2026-02-18 15:57:57] __main__ INFO: Epoch 133 Step 300/390 lr 0.001000 loss 0.0013 (0.0054) acc@1 1.0000 (0.9986) acc@5 1.0000 (1.0000)
+[2026-02-18 15:58:09] __main__ INFO: Epoch 133 Step 390/390 lr 0.001000 loss 0.0025 (0.0050) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 15:58:09] __main__ INFO: Elapsed 51.10
+[2026-02-18 15:58:09] __main__ INFO: Val 133
+[2026-02-18 15:58:12] __main__ INFO: Epoch 133 loss 0.4107 acc@1 0.9171 acc@5 0.9968
+[2026-02-18 15:58:12] __main__ INFO: Elapsed 2.64
+[2026-02-18 15:58:12] __main__ INFO: Train 134 51870
+[2026-02-18 15:58:25] __main__ INFO: Epoch 134 Step 100/390 lr 0.001000 loss 0.0016 (0.0050) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 15:58:38] __main__ INFO: Epoch 134 Step 200/390 lr 0.001000 loss 0.0029 (0.0053) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 15:58:51] __main__ INFO: Epoch 134 Step 300/390 lr 0.001000 loss 0.0012 (0.0051) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 15:59:03] __main__ INFO: Epoch 134 Step 390/390 lr 0.001000 loss 0.0068 (0.0051) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 15:59:03] __main__ INFO: Elapsed 51.03
+[2026-02-18 15:59:03] __main__ INFO: Val 134
+[2026-02-18 15:59:06] __main__ INFO: Epoch 134 loss 0.4137 acc@1 0.9166 acc@5 0.9970
+[2026-02-18 15:59:06] __main__ INFO: Elapsed 2.67
+[2026-02-18 15:59:06] __main__ INFO: Train 135 52260
+[2026-02-18 15:59:19] __main__ INFO: Epoch 135 Step 100/390 lr 0.001000 loss 0.0018 (0.0046) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 15:59:32] __main__ INFO: Epoch 135 Step 200/390 lr 0.001000 loss 0.0102 (0.0047) acc@1 0.9922 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 15:59:45] __main__ INFO: Epoch 135 Step 300/390 lr 0.001000 loss 0.0019 (0.0050) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 15:59:57] __main__ INFO: Epoch 135 Step 390/390 lr 0.001000 loss 0.0016 (0.0049) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 15:59:57] __main__ INFO: Elapsed 50.85
+[2026-02-18 15:59:57] __main__ INFO: Val 135
+[2026-02-18 15:59:59] __main__ INFO: Epoch 135 loss 0.4120 acc@1 0.9167 acc@5 0.9969
+[2026-02-18 15:59:59] __main__ INFO: Elapsed 2.65
+[2026-02-18 15:59:59] __main__ INFO: Train 136 52650
+[2026-02-18 16:00:13] __main__ INFO: Epoch 136 Step 100/390 lr 0.001000 loss 0.0018 (0.0046) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:00:25] __main__ INFO: Epoch 136 Step 200/390 lr 0.001000 loss 0.0011 (0.0047) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:00:38] __main__ INFO: Epoch 136 Step 300/390 lr 0.001000 loss 0.0026 (0.0051) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 16:00:50] __main__ INFO: Epoch 136 Step 390/390 lr 0.001000 loss 0.0029 (0.0051) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:00:50] __main__ INFO: Elapsed 50.96
+[2026-02-18 16:00:50] __main__ INFO: Val 136
+[2026-02-18 16:00:53] __main__ INFO: Epoch 136 loss 0.4114 acc@1 0.9157 acc@5 0.9972
+[2026-02-18 16:00:53] __main__ INFO: Elapsed 2.68
+[2026-02-18 16:00:53] __main__ INFO: Train 137 53040
+[2026-02-18 16:01:06] __main__ INFO: Epoch 137 Step 100/390 lr 0.001000 loss 0.0034 (0.0052) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:01:19] __main__ INFO: Epoch 137 Step 200/390 lr 0.001000 loss 0.0025 (0.0050) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:01:32] __main__ INFO: Epoch 137 Step 300/390 lr 0.001000 loss 0.0029 (0.0052) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 16:01:44] __main__ INFO: Epoch 137 Step 390/390 lr 0.001000 loss 0.0079 (0.0050) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:01:44] __main__ INFO: Elapsed 51.23
+[2026-02-18 16:01:44] __main__ INFO: Val 137
+[2026-02-18 16:01:47] __main__ INFO: Epoch 137 loss 0.4136 acc@1 0.9176 acc@5 0.9969
+[2026-02-18 16:01:47] __main__ INFO: Elapsed 2.68
+[2026-02-18 16:01:47] __main__ INFO: Train 138 53430
+[2026-02-18 16:02:00] __main__ INFO: Epoch 138 Step 100/390 lr 0.001000 loss 0.0029 (0.0050) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:02:13] __main__ INFO: Epoch 138 Step 200/390 lr 0.001000 loss 0.0042 (0.0049) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:02:26] __main__ INFO: Epoch 138 Step 300/390 lr 0.001000 loss 0.0037 (0.0047) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:02:38] __main__ INFO: Epoch 138 Step 390/390 lr 0.001000 loss 0.0044 (0.0050) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 16:02:38] __main__ INFO: Elapsed 51.02
+[2026-02-18 16:02:38] __main__ INFO: Val 138
+[2026-02-18 16:02:41] __main__ INFO: Epoch 138 loss 0.4129 acc@1 0.9169 acc@5 0.9966
+[2026-02-18 16:02:41] __main__ INFO: Elapsed 2.67
+[2026-02-18 16:02:41] __main__ INFO: Train 139 53820
+[2026-02-18 16:02:54] __main__ INFO: Epoch 139 Step 100/390 lr 0.001000 loss 0.0079 (0.0049) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:03:07] __main__ INFO: Epoch 139 Step 200/390 lr 0.001000 loss 0.0285 (0.0051) acc@1 0.9922 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:03:20] __main__ INFO: Epoch 139 Step 300/390 lr 0.001000 loss 0.0008 (0.0049) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:03:32] __main__ INFO: Epoch 139 Step 390/390 lr 0.001000 loss 0.0017 (0.0049) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:03:32] __main__ INFO: Elapsed 51.18
+[2026-02-18 16:03:32] __main__ INFO: Val 139
+[2026-02-18 16:03:34] __main__ INFO: Epoch 139 loss 0.4132 acc@1 0.9158 acc@5 0.9966
+[2026-02-18 16:03:34] __main__ INFO: Elapsed 2.65
+[2026-02-18 16:03:34] __main__ INFO: Train 140 54210
+[2026-02-18 16:03:48] __main__ INFO: Epoch 140 Step 100/390 lr 0.001000 loss 0.0113 (0.0047) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:04:00] __main__ INFO: Epoch 140 Step 200/390 lr 0.001000 loss 0.0014 (0.0047) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:04:13] __main__ INFO: Epoch 140 Step 300/390 lr 0.001000 loss 0.0079 (0.0048) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:04:25] __main__ INFO: Epoch 140 Step 390/390 lr 0.001000 loss 0.0016 (0.0045) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:04:25] __main__ INFO: Elapsed 50.98
+[2026-02-18 16:04:25] __main__ INFO: Val 140
+[2026-02-18 16:04:28] __main__ INFO: Epoch 140 loss 0.4167 acc@1 0.9164 acc@5 0.9966
+[2026-02-18 16:04:28] __main__ INFO: Elapsed 2.67
+[2026-02-18 16:04:28] __main__ INFO: Train 141 54600
+[2026-02-18 16:04:41] __main__ INFO: Epoch 141 Step 100/390 lr 0.001000 loss 0.0009 (0.0044) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:04:54] __main__ INFO: Epoch 141 Step 200/390 lr 0.001000 loss 0.0022 (0.0047) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:05:07] __main__ INFO: Epoch 141 Step 300/390 lr 0.001000 loss 0.0036 (0.0047) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:05:19] __main__ INFO: Epoch 141 Step 390/390 lr 0.001000 loss 0.0175 (0.0045) acc@1 0.9922 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:05:19] __main__ INFO: Elapsed 51.13
+[2026-02-18 16:05:19] __main__ INFO: Val 141
+[2026-02-18 16:05:22] __main__ INFO: Epoch 141 loss 0.4143 acc@1 0.9166 acc@5 0.9966
+[2026-02-18 16:05:22] __main__ INFO: Elapsed 2.65
+[2026-02-18 16:05:22] __main__ INFO: Train 142 54990
+[2026-02-18 16:05:35] __main__ INFO: Epoch 142 Step 100/390 lr 0.001000 loss 0.0028 (0.0048) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 16:05:48] __main__ INFO: Epoch 142 Step 200/390 lr 0.001000 loss 0.0282 (0.0051) acc@1 0.9922 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 16:06:01] __main__ INFO: Epoch 142 Step 300/390 lr 0.001000 loss 0.0098 (0.0049) acc@1 0.9922 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:06:13] __main__ INFO: Epoch 142 Step 390/390 lr 0.001000 loss 0.0029 (0.0048) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:06:13] __main__ INFO: Elapsed 50.97
+[2026-02-18 16:06:13] __main__ INFO: Val 142
+[2026-02-18 16:06:15] __main__ INFO: Epoch 142 loss 0.4167 acc@1 0.9159 acc@5 0.9965
+[2026-02-18 16:06:15] __main__ INFO: Elapsed 2.65
+[2026-02-18 16:06:15] __main__ INFO: Train 143 55380
+[2026-02-18 16:06:29] __main__ INFO: Epoch 143 Step 100/390 lr 0.001000 loss 0.0009 (0.0041) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:06:42] __main__ INFO: Epoch 143 Step 200/390 lr 0.001000 loss 0.0059 (0.0042) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:06:55] __main__ INFO: Epoch 143 Step 300/390 lr 0.001000 loss 0.0017 (0.0041) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:07:06] __main__ INFO: Epoch 143 Step 390/390 lr 0.001000 loss 0.0021 (0.0042) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:07:06] __main__ INFO: Elapsed 51.04
+[2026-02-18 16:07:06] __main__ INFO: Val 143
+[2026-02-18 16:07:09] __main__ INFO: Epoch 143 loss 0.4175 acc@1 0.9163 acc@5 0.9970
+[2026-02-18 16:07:09] __main__ INFO: Elapsed 2.67
+[2026-02-18 16:07:09] __main__ INFO: Train 144 55770
+[2026-02-18 16:07:22] __main__ INFO: Epoch 144 Step 100/390 lr 0.001000 loss 0.0022 (0.0040) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:07:35] __main__ INFO: Epoch 144 Step 200/390 lr 0.001000 loss 0.0004 (0.0046) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 16:07:48] __main__ INFO: Epoch 144 Step 300/390 lr 0.001000 loss 0.0017 (0.0044) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:08:00] __main__ INFO: Epoch 144 Step 390/390 lr 0.001000 loss 0.0024 (0.0044) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:08:00] __main__ INFO: Elapsed 51.01
+[2026-02-18 16:08:00] __main__ INFO: Val 144
+[2026-02-18 16:08:03] __main__ INFO: Epoch 144 loss 0.4175 acc@1 0.9167 acc@5 0.9968
+[2026-02-18 16:08:03] __main__ INFO: Elapsed 2.62
+[2026-02-18 16:08:03] __main__ INFO: Train 145 56160
+[2026-02-18 16:08:16] __main__ INFO: Epoch 145 Step 100/390 lr 0.001000 loss 0.0045 (0.0044) acc@1 1.0000 (0.9991) acc@5 1.0000 (0.9999)
+[2026-02-18 16:08:29] __main__ INFO: Epoch 145 Step 200/390 lr 0.001000 loss 0.0053 (0.0042) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:08:42] __main__ INFO: Epoch 145 Step 300/390 lr 0.001000 loss 0.0034 (0.0041) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:08:54] __main__ INFO: Epoch 145 Step 390/390 lr 0.001000 loss 0.0040 (0.0041) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:08:54] __main__ INFO: Elapsed 50.95
+[2026-02-18 16:08:54] __main__ INFO: Val 145
+[2026-02-18 16:08:56] __main__ INFO: Epoch 145 loss 0.4159 acc@1 0.9174 acc@5 0.9969
+[2026-02-18 16:08:56] __main__ INFO: Elapsed 2.64
+[2026-02-18 16:08:56] __main__ INFO: Train 146 56550
+[2026-02-18 16:09:10] __main__ INFO: Epoch 146 Step 100/390 lr 0.001000 loss 0.0010 (0.0044) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:09:22] __main__ INFO: Epoch 146 Step 200/390 lr 0.001000 loss 0.0053 (0.0043) acc@1 1.0000 (0.9993) acc@5 1.0000 (1.0000)
+[2026-02-18 16:09:36] __main__ INFO: Epoch 146 Step 300/390 lr 0.001000 loss 0.0014 (0.0045) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:09:47] __main__ INFO: Epoch 146 Step 390/390 lr 0.001000 loss 0.0100 (0.0046) acc@1 0.9922 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:09:47] __main__ INFO: Elapsed 51.02
+[2026-02-18 16:09:47] __main__ INFO: Val 146
+[2026-02-18 16:09:50] __main__ INFO: Epoch 146 loss 0.4185 acc@1 0.9169 acc@5 0.9970
+[2026-02-18 16:09:50] __main__ INFO: Elapsed 2.64
+[2026-02-18 16:09:50] __main__ INFO: Train 147 56940
+[2026-02-18 16:10:03] __main__ INFO: Epoch 147 Step 100/390 lr 0.001000 loss 0.0048 (0.0055) acc@1 1.0000 (0.9985) acc@5 1.0000 (1.0000)
+[2026-02-18 16:10:16] __main__ INFO: Epoch 147 Step 200/390 lr 0.001000 loss 0.0040 (0.0048) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 16:10:29] __main__ INFO: Epoch 147 Step 300/390 lr 0.001000 loss 0.0037 (0.0044) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:10:41] __main__ INFO: Epoch 147 Step 390/390 lr 0.001000 loss 0.0007 (0.0044) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:10:41] __main__ INFO: Elapsed 51.06
+[2026-02-18 16:10:41] __main__ INFO: Val 147
+[2026-02-18 16:10:44] __main__ INFO: Epoch 147 loss 0.4158 acc@1 0.9175 acc@5 0.9970
+[2026-02-18 16:10:44] __main__ INFO: Elapsed 2.62
+[2026-02-18 16:10:44] __main__ INFO: Train 148 57330
+[2026-02-18 16:10:57] __main__ INFO: Epoch 148 Step 100/390 lr 0.001000 loss 0.0022 (0.0044) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:11:10] __main__ INFO: Epoch 148 Step 200/390 lr 0.001000 loss 0.0030 (0.0044) acc@1 1.0000 (0.9988) acc@5 1.0000 (1.0000)
+[2026-02-18 16:11:23] __main__ INFO: Epoch 148 Step 300/390 lr 0.001000 loss 0.0109 (0.0043) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:11:35] __main__ INFO: Epoch 148 Step 390/390 lr 0.001000 loss 0.0017 (0.0044) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:11:35] __main__ INFO: Elapsed 50.80
+[2026-02-18 16:11:35] __main__ INFO: Val 148
+[2026-02-18 16:11:37] __main__ INFO: Epoch 148 loss 0.4162 acc@1 0.9162 acc@5 0.9969
+[2026-02-18 16:11:37] __main__ INFO: Elapsed 2.65
+[2026-02-18 16:11:37] __main__ INFO: Train 149 57720
+[2026-02-18 16:11:50] __main__ INFO: Epoch 149 Step 100/390 lr 0.001000 loss 0.0060 (0.0045) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:12:03] __main__ INFO: Epoch 149 Step 200/390 lr 0.001000 loss 0.0016 (0.0044) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:12:16] __main__ INFO: Epoch 149 Step 300/390 lr 0.001000 loss 0.0043 (0.0043) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:12:28] __main__ INFO: Epoch 149 Step 390/390 lr 0.001000 loss 0.0060 (0.0043) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:12:28] __main__ INFO: Elapsed 50.95
+[2026-02-18 16:12:28] __main__ INFO: Val 149
+[2026-02-18 16:12:31] __main__ INFO: Epoch 149 loss 0.4180 acc@1 0.9175 acc@5 0.9968
+[2026-02-18 16:12:31] __main__ INFO: Elapsed 2.64
+[2026-02-18 16:12:31] __main__ INFO: Train 150 58110
+[2026-02-18 16:12:44] __main__ INFO: Epoch 150 Step 100/390 lr 0.001000 loss 0.0013 (0.0032) acc@1 1.0000 (0.9996) acc@5 1.0000 (1.0000)
+[2026-02-18 16:12:57] __main__ INFO: Epoch 150 Step 200/390 lr 0.001000 loss 0.0061 (0.0039) acc@1 1.0000 (0.9993) acc@5 1.0000 (1.0000)
+[2026-02-18 16:13:10] __main__ INFO: Epoch 150 Step 300/390 lr 0.001000 loss 0.0013 (0.0038) acc@1 1.0000 (0.9993) acc@5 1.0000 (1.0000)
+[2026-02-18 16:13:22] __main__ INFO: Epoch 150 Step 390/390 lr 0.001000 loss 0.0014 (0.0037) acc@1 1.0000 (0.9994) acc@5 1.0000 (1.0000)
+[2026-02-18 16:13:22] __main__ INFO: Elapsed 51.09
+[2026-02-18 16:13:22] __main__ INFO: Val 150
+[2026-02-18 16:13:25] __main__ INFO: Epoch 150 loss 0.4183 acc@1 0.9169 acc@5 0.9966
+[2026-02-18 16:13:25] __main__ INFO: Elapsed 2.66
+[2026-02-18 16:13:25] __main__ INFO: Train 151 58500
+[2026-02-18 16:13:38] __main__ INFO: Epoch 151 Step 100/390 lr 0.001000 loss 0.0006 (0.0047) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:13:50] __main__ INFO: Epoch 151 Step 200/390 lr 0.001000 loss 0.0021 (0.0050) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:14:04] __main__ INFO: Epoch 151 Step 300/390 lr 0.001000 loss 0.0035 (0.0046) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:14:15] __main__ INFO: Epoch 151 Step 390/390 lr 0.001000 loss 0.0115 (0.0047) acc@1 0.9922 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:14:15] __main__ INFO: Elapsed 50.81
+[2026-02-18 16:14:15] __main__ INFO: Val 151
+[2026-02-18 16:14:18] __main__ INFO: Epoch 151 loss 0.4181 acc@1 0.9160 acc@5 0.9972
+[2026-02-18 16:14:18] __main__ INFO: Elapsed 2.64
+[2026-02-18 16:14:18] __main__ INFO: Train 152 58890
+[2026-02-18 16:14:31] __main__ INFO: Epoch 152 Step 100/390 lr 0.001000 loss 0.0066 (0.0044) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:14:44] __main__ INFO: Epoch 152 Step 200/390 lr 0.001000 loss 0.0137 (0.0044) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:14:57] __main__ INFO: Epoch 152 Step 300/390 lr 0.001000 loss 0.0007 (0.0045) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:15:09] __main__ INFO: Epoch 152 Step 390/390 lr 0.001000 loss 0.0042 (0.0043) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:15:09] __main__ INFO: Elapsed 51.26
+[2026-02-18 16:15:09] __main__ INFO: Val 152
+[2026-02-18 16:15:12] __main__ INFO: Epoch 152 loss 0.4188 acc@1 0.9169 acc@5 0.9968
+[2026-02-18 16:15:12] __main__ INFO: Elapsed 2.66
+[2026-02-18 16:15:12] __main__ INFO: Train 153 59280
+[2026-02-18 16:15:25] __main__ INFO: Epoch 153 Step 100/390 lr 0.001000 loss 0.0032 (0.0038) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:15:34] __main__ INFO: Epoch 153 Step 200/390 lr 0.001000 loss 0.0040 (0.0039) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:15:41] __main__ INFO: Epoch 153 Step 300/390 lr 0.001000 loss 0.0008 (0.0041) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:15:47] __main__ INFO: Epoch 153 Step 390/390 lr 0.001000 loss 0.0164 (0.0043) acc@1 0.9922 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:15:47] __main__ INFO: Elapsed 35.30
+[2026-02-18 16:15:47] __main__ INFO: Val 153
+[2026-02-18 16:15:49] __main__ INFO: Epoch 153 loss 0.4237 acc@1 0.9153 acc@5 0.9972
+[2026-02-18 16:15:49] __main__ INFO: Elapsed 1.38
+[2026-02-18 16:15:49] __main__ INFO: Train 154 59670
+[2026-02-18 16:15:56] __main__ INFO: Epoch 154 Step 100/390 lr 0.001000 loss 0.0018 (0.0043) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:16:02] __main__ INFO: Epoch 154 Step 200/390 lr 0.001000 loss 0.0043 (0.0043) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:16:09] __main__ INFO: Epoch 154 Step 300/390 lr 0.001000 loss 0.0008 (0.0045) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:16:15] __main__ INFO: Epoch 154 Step 390/390 lr 0.001000 loss 0.0019 (0.0045) acc@1 1.0000 (0.9989) acc@5 1.0000 (1.0000)
+[2026-02-18 16:16:15] __main__ INFO: Elapsed 26.59
+[2026-02-18 16:16:15] __main__ INFO: Val 154
+[2026-02-18 16:16:17] __main__ INFO: Epoch 154 loss 0.4184 acc@1 0.9160 acc@5 0.9970
+[2026-02-18 16:16:17] __main__ INFO: Elapsed 1.36
+[2026-02-18 16:16:17] __main__ INFO: Train 155 60060
+[2026-02-18 16:16:24] __main__ INFO: Epoch 155 Step 100/390 lr 0.001000 loss 0.0013 (0.0041) acc@1 1.0000 (0.9993) acc@5 1.0000 (1.0000)
+[2026-02-18 16:16:30] __main__ INFO: Epoch 155 Step 200/390 lr 0.001000 loss 0.0025 (0.0042) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:16:37] __main__ INFO: Epoch 155 Step 300/390 lr 0.001000 loss 0.0014 (0.0040) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:16:43] __main__ INFO: Epoch 155 Step 390/390 lr 0.001000 loss 0.0025 (0.0039) acc@1 1.0000 (0.9993) acc@5 1.0000 (1.0000)
+[2026-02-18 16:16:43] __main__ INFO: Elapsed 26.62
+[2026-02-18 16:16:43] __main__ INFO: Val 155
+[2026-02-18 16:16:45] __main__ INFO: Epoch 155 loss 0.4210 acc@1 0.9169 acc@5 0.9968
+[2026-02-18 16:16:45] __main__ INFO: Elapsed 1.36
+[2026-02-18 16:16:45] __main__ INFO: Train 156 60450
+[2026-02-18 16:16:52] __main__ INFO: Epoch 156 Step 100/390 lr 0.001000 loss 0.0013 (0.0037) acc@1 1.0000 (0.9994) acc@5 1.0000 (1.0000)
+[2026-02-18 16:16:58] __main__ INFO: Epoch 156 Step 200/390 lr 0.001000 loss 0.0031 (0.0037) acc@1 1.0000 (0.9995) acc@5 1.0000 (1.0000)
+[2026-02-18 16:17:05] __main__ INFO: Epoch 156 Step 300/390 lr 0.001000 loss 0.0007 (0.0037) acc@1 1.0000 (0.9993) acc@5 1.0000 (1.0000)
+[2026-02-18 16:17:11] __main__ INFO: Epoch 156 Step 390/390 lr 0.001000 loss 0.0021 (0.0038) acc@1 1.0000 (0.9994) acc@5 1.0000 (1.0000)
+[2026-02-18 16:17:11] __main__ INFO: Elapsed 26.41
+[2026-02-18 16:17:11] __main__ INFO: Val 156
+[2026-02-18 16:17:12] __main__ INFO: Epoch 156 loss 0.4222 acc@1 0.9167 acc@5 0.9966
+[2026-02-18 16:17:12] __main__ INFO: Elapsed 1.38
+[2026-02-18 16:17:12] __main__ INFO: Train 157 60840
+[2026-02-18 16:17:19] __main__ INFO: Epoch 157 Step 100/390 lr 0.001000 loss 0.0008 (0.0038) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:17:26] __main__ INFO: Epoch 157 Step 200/390 lr 0.001000 loss 0.0029 (0.0038) acc@1 1.0000 (0.9993) acc@5 1.0000 (1.0000)
+[2026-02-18 16:17:33] __main__ INFO: Epoch 157 Step 300/390 lr 0.001000 loss 0.0012 (0.0038) acc@1 1.0000 (0.9993) acc@5 1.0000 (1.0000)
+[2026-02-18 16:17:39] __main__ INFO: Epoch 157 Step 390/390 lr 0.001000 loss 0.0029 (0.0039) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:17:39] __main__ INFO: Elapsed 26.61
+[2026-02-18 16:17:39] __main__ INFO: Val 157
+[2026-02-18 16:17:40] __main__ INFO: Epoch 157 loss 0.4196 acc@1 0.9170 acc@5 0.9970
+[2026-02-18 16:17:40] __main__ INFO: Elapsed 1.35
+[2026-02-18 16:17:40] __main__ INFO: Train 158 61230
+[2026-02-18 16:17:47] __main__ INFO: Epoch 158 Step 100/390 lr 0.001000 loss 0.0018 (0.0039) acc@1 1.0000 (0.9993) acc@5 1.0000 (1.0000)
+[2026-02-18 16:17:54] __main__ INFO: Epoch 158 Step 200/390 lr 0.001000 loss 0.0022 (0.0038) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:18:01] __main__ INFO: Epoch 158 Step 300/390 lr 0.001000 loss 0.0010 (0.0041) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:18:07] __main__ INFO: Epoch 158 Step 390/390 lr 0.001000 loss 0.0017 (0.0041) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:18:07] __main__ INFO: Elapsed 26.33
+[2026-02-18 16:18:07] __main__ INFO: Val 158
+[2026-02-18 16:18:08] __main__ INFO: Epoch 158 loss 0.4195 acc@1 0.9177 acc@5 0.9969
+[2026-02-18 16:18:08] __main__ INFO: Elapsed 1.35
+[2026-02-18 16:18:08] __main__ INFO: Train 159 61620
+[2026-02-18 16:18:15] __main__ INFO: Epoch 159 Step 100/390 lr 0.001000 loss 0.0009 (0.0039) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:18:22] __main__ INFO: Epoch 159 Step 200/390 lr 0.001000 loss 0.0029 (0.0041) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:18:28] __main__ INFO: Epoch 159 Step 300/390 lr 0.001000 loss 0.0020 (0.0039) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:18:34] __main__ INFO: Epoch 159 Step 390/390 lr 0.001000 loss 0.0105 (0.0039) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:18:34] __main__ INFO: Elapsed 26.33
+[2026-02-18 16:18:34] __main__ INFO: Val 159
+[2026-02-18 16:18:36] __main__ INFO: Epoch 159 loss 0.4248 acc@1 0.9179 acc@5 0.9968
+[2026-02-18 16:18:36] __main__ INFO: Elapsed 1.39
+[2026-02-18 16:18:36] __main__ INFO: Train 160 62010
+[2026-02-18 16:18:43] __main__ INFO: Epoch 160 Step 100/390 lr 0.001000 loss 0.0017 (0.0043) acc@1 1.0000 (0.9990) acc@5 1.0000 (1.0000)
+[2026-02-18 16:18:49] __main__ INFO: Epoch 160 Step 200/390 lr 0.001000 loss 0.0069 (0.0043) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:18:56] __main__ INFO: Epoch 160 Step 300/390 lr 0.001000 loss 0.0043 (0.0041) acc@1 1.0000 (0.9992) acc@5 1.0000 (1.0000)
+[2026-02-18 16:19:02] __main__ INFO: Epoch 160 Step 390/390 lr 0.001000 loss 0.0018 (0.0042) acc@1 1.0000 (0.9991) acc@5 1.0000 (1.0000)
+[2026-02-18 16:19:02] __main__ INFO: Elapsed 26.06
+[2026-02-18 16:19:02] __main__ INFO: Val 160
+[2026-02-18 16:19:03] __main__ INFO: Epoch 160 loss 0.4210 acc@1 0.9165 acc@5 0.9967
+[2026-02-18 16:19:03] __main__ INFO: Elapsed 1.37
+[2026-02-18 16:19:03] fvcore.common.checkpoint INFO: Saving checkpoint to experiments/cifar10/resnet/exp00/checkpoint_00160.pth

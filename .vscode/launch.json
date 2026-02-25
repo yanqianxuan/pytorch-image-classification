@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Train Model",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/train.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "--config", "configs/cifar/resnet_preact.yaml"
+            ],
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "0" 
+            }
+        }
+    ]
+}
